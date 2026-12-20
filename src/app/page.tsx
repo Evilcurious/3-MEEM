@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, MoveUpRight, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MoveUpRight, Sparkles } from "lucide-react";
+import { HeroSection } from "@/components/hero-section";
 import { ProductCard } from "@/components/product-card";
 import { products } from "@/lib/products";
 
 export default function HomePage() {
   return <main>
-    <section className="hero"><Image src="/images/mishkat-product.jpeg" alt="Mishkat by 3MEEM, ruby-red perfume and gold gift box" fill priority className="hero-image" sizes="100vw" /><div className="hero-overlay" /><div className="hero-content"><div className="hero-kicker"><span className="kicker-line" /> INTRODUCING THE 3MEEM SIGNATURE</div><h1>Meet your<br /><em>Mishkat.</em></h1><p>A signature fragrance in a keepsake-worthy ruby bottle. Thoughtfully presented, made to be remembered.</p><Link href="/shop" className="button button-dark hero-cta">DISCOVER MISHKAT <ArrowUpRight size={18} strokeWidth={1.5} /></Link><div className="hero-subline"><span className="tiny-star">✧</span> ONE SIGNATURE. YOUR STORY.</div></div><div className="hero-bottom"><span>01 / 01 &nbsp; THE SIGNATURE FRAGRANCE</span><a href="#collection" aria-label="Scroll to collection"><ArrowDown size={20} strokeWidth={1.4} /></a><span>CRAFTED TO BE REMEMBERED</span></div></section>
+    <HeroSection />
 
     <div className="marquee-strip"><span>AN INVITATION TO FEEL MORE</span><span className="marquee-star">✦</span><span>THE ART OF FRAGRANCE</span><span className="marquee-star">✦</span><span>CRAFTED TO LINGER</span><span className="marquee-star">✦</span><span>AN INVITATION TO FEEL MORE</span></div>
 

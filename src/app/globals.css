@@ -23,3 +23,12 @@
 .product-image{object-position:center center}
 @media(max-width:800px){.brand-mark{width:37px;height:37px}}
 @media(max-width:600px){.single-product-grid{grid-template-columns:minmax(0,1fr)}.brand-mark{width:32px;height:32px}.hero-image{object-position:62% center}}
+
+/* Scroll-linked 3D product movement in the signature hero */
+.hero-image{opacity:.46;filter:blur(1.5px);transform:scale(1.035)}
+.hero-overlay{background:linear-gradient(90deg,rgba(239,230,214,.88) 0%,rgba(239,230,214,.65) 38%,rgba(239,230,214,.12) 100%)}
+.hero-product-wrap{position:absolute;z-index:1;top:-11%;right:-1%;bottom:-18%;width:min(70vw,930px);transform:perspective(1200px) translate3d(calc(var(--hero-progress,0) * 9px),calc(var(--hero-progress,0) * -30px),0) rotateX(calc(var(--hero-progress,0) * 7deg)) rotateY(calc(var(--hero-progress,0) * -14deg)) scale(calc(1 + var(--hero-progress,0) * .035));transform-origin:50% 65%;transform-style:preserve-3d;filter:drop-shadow(0 24px 32px rgba(49,12,20,.23));will-change:transform;pointer-events:none}
+.hero-product{object-fit:contain;object-position:right center}
+.hero-content{z-index:2}
+@media(max-width:800px){.hero-image{opacity:.38}.hero-product-wrap{top:auto;right:-7%;bottom:-12%;width:min(88vw,560px);height:74%;transform:perspective(1000px) translate3d(calc(var(--hero-progress,0) * 5px),calc(var(--hero-progress,0) * -20px),0) rotateX(calc(var(--hero-progress,0) * 5deg)) rotateY(calc(var(--hero-progress,0) * -10deg)) scale(calc(1 + var(--hero-progress,0) * .025))}}
+@media(prefers-reduced-motion:reduce){.hero-product-wrap{transform:none!important;will-change:auto}}
