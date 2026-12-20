@@ -7,10 +7,12 @@ import { useEffect, useRef } from "react";
 
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
+  const productRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const hero = heroRef.current;
-    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const product = productRef.current;
+    if (!hero || !product || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
     const updateScrollProgress = () => {
@@ -18,7 +20,14 @@ export function HeroSection() {
       frame = requestAnimationFrame(() => {
         const bounds = hero.getBoundingClientRect();
         const progress = Math.min(1, Math.max(0, -bounds.top / (bounds.height * 0.82)));
-        hero.style.setProperty("--hero-progress", progress.toFixed(3));
+        const mobile = window.innerWidth <= 800;
+        const translateX = progress * (mobile ? 18 : 34);
+        const translateY = progress * (mobile ? -46 : -82);
+        const translateZ = progress * (mobile ? 42 : 96);
+        const rotateX = progress * (mobile ? 8 : 12);
+        const rotateY = -6 - progress * (mobile ? 22 : 32);
+        const scale = 1 + progress * (mobile ? 0.045 : 0.085);
+        product.style.transform = `perspective(1400px) translate3d(${translateX}px, ${translateY}px, ${translateZ}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${scale})`;
       });
     };
 
@@ -35,7 +44,7 @@ export function HeroSection() {
   return <section className="hero" id="top" ref={heroRef}>
     <Image src="/images/mishkat-product.jpeg" alt="Mishkat by 3MEEM, ruby-red perfume and gold gift box" fill priority className="hero-image" sizes="100vw" />
     <div className="hero-overlay" />
-    <div className="hero-product-wrap" aria-hidden="true">
+    <div className="hero-product-wrap" ref={productRef} aria-hidden="true">
       <Image src="/images/mishkat-cutout.png" alt="" fill priority className="hero-product" sizes="(max-width: 800px) 90vw, 60vw" />
     </div>
     <div className="hero-content">
