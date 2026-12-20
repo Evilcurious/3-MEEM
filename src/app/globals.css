@@ -53,3 +53,23 @@
 .hero-product-wrap{top:-1%;bottom:-19%;transform:perspective(1300px) rotateY(-7deg)}
 @media(max-width:800px){.hero-overlay{background:linear-gradient(180deg,var(--hero-overlay-start,rgba(247,239,226,.32)) 0%,var(--hero-overlay-mid,rgba(247,239,226,.12)) 43%,transparent 100%)}.hero-product-wrap{top:auto;bottom:-12%;height:74%}.hero-image{opacity:var(--hero-image-opacity,.08)}}
 @media(prefers-reduced-motion:reduce){.hero,.hero::before,.hero-overlay,.hero h1,.hero-kicker,.hero-content>p,.hero-subline,.hero-bottom,.hero-bottom a,.hero-cta{transition:none}}
+
+/* Start in the deep 3MEEM wine palette; scrolling down reveals the light ivory theme. */
+.hero{
+  --hero-theme-top:#390e1c;
+  --hero-theme-mid:#390e1c;
+  --hero-theme-bottom:#390e1c;
+  --hero-title:#f9eedb;
+  --hero-copy:#e7d7c9;
+  --hero-gold:#e0bb7e;
+  --hero-bottom:#f9eedb;
+  --hero-cta-bg:#f9eedb;
+  --hero-cta-text:#531824;
+  --hero-overlay-start:rgba(57,14,28,.32);
+  --hero-overlay-mid:rgba(57,14,28,.12);
+  --hero-glow-opacity:.3;
+  --hero-image-opacity:.04;
+}
+.hero-bottom a svg{animation:hero-scroll-bounce 1.6s ease-in-out infinite}
+@keyframes hero-scroll-bounce{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.hero-bottom a svg{animation:none}}
