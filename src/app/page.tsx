@@ -21,14 +21,14 @@ export default function HomePage() {
       <div className="reviews-copy">
         <span className="eyebrow eyebrow-gold">04 / THE LOVE NOTES</span>
         <h2>Every scent leaves<br /><em>a story behind.</em></h2>
-        <p>We&apos;re gathering the first impressions of Mishkat. Tried the signature scent? Your honest words can help someone find a fragrance that feels like theirs.</p>
+        <p>Discover what Mishkat means to other fragrance lovers, then add your own honest impression to the story.</p>
       </div>
       <div className="review-invite">
         <Quote className="review-quote-mark" size={35} strokeWidth={1} aria-hidden="true" />
-        <span className="review-status">A NOTE FROM YOU</span>
-        <h3>Your Mishkat moment<br />belongs here.</h3>
-        <p>No reviews published just yet. Be the first to share what you think.</p>
-        <a className="button button-dark" href="mailto:hello@3meem.com?subject=My%20Mishkat%20review">WRITE A REVIEW <ArrowUpRight size={17} /></a>
+        <span className="review-status">THE REVIEW JOURNAL</span>
+        <h3>Real notes.<br />Real stories.</h3>
+        <p>Browse shared experiences or leave your own review. No account needed.</p>
+        <Link className="button button-dark" href="/reviews">READ &amp; WRITE REVIEWS <ArrowUpRight size={17} /></Link>
       </div>
     </section>
 

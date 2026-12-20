@@ -27,3 +27,13 @@ export const orderItems = pgTable("order_items", {
   quantity: integer("quantity").notNull(),
   unitPrice: integer("unit_price").notNull(),
 });
+
+export const productReviews = pgTable("product_reviews", {
+  id: serial("id").primaryKey(),
+  productId: varchar("product_id", { length: 120 }).notNull().default("mishkat-signature"),
+  email: varchar("email", { length: 254 }).notNull(),
+  title: varchar("title", { length: 120 }).notNull(),
+  description: text("description").notNull(),
+  status: varchar("status", { length: 20 }).notNull().default("published"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});

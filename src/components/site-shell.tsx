@@ -29,15 +29,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <header className="site-header">
       <div className="header-inner">
         <button className="icon-button mobile-menu-button" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu"><Menu size={23} strokeWidth={1.5} /></button>
-        <nav className="header-nav" aria-label="Main navigation"><Link href="/shop">SHOP ALL</Link><Link href="/#story">OUR STORY</Link><Link href="/#experience">THE EXPERIENCE</Link></nav>
+        <nav className="header-nav" aria-label="Main navigation"><Link href="/shop">SHOP ALL</Link><Link href="/#story">OUR STORY</Link><Link href="/#experience">THE EXPERIENCE</Link><Link href="/reviews">REVIEWS</Link></nav>
         <Brand />
         <div className="header-actions"><span className="header-ritual">THE ART OF BEING REMEMBERED</span><button className="cart-trigger" onClick={() => setIsOpen(true)} aria-label={`Open shopping bag, ${count} items`}><ShoppingBag size={21} strokeWidth={1.5} /><span className="cart-count">{count}</span></button></div>
       </div>
-      {mobileOpen && <nav className="mobile-nav" aria-label="Mobile navigation"><Link href="/shop">Shop all</Link><Link href="/#story">Our story</Link><Link href="/#experience">The experience</Link></nav>}
+      {mobileOpen && <nav className="mobile-nav" aria-label="Mobile navigation"><Link href="/shop">Shop all</Link><Link href="/#story">Our story</Link><Link href="/#experience">The experience</Link><Link href="/reviews">Reviews</Link></nav>}
     </header>
     {children}
     <footer className="site-footer">
-      <div className="footer-top"><div className="footer-intro"><Brand light /><p>Fragrance is more than what you wear.<br />It&apos;s what you leave behind.</p></div><div className="footer-links"><div><h4>EXPLORE</h4><Link href="/shop">Shop all fragrances</Link><Link href="/#story">Our story</Link><Link href="/#experience">The experience</Link></div><div><h4>SUPPORT</h4><a href="mailto:hello@3meem.com">Contact us</a><Link href="/checkout">Checkout</Link><span>Shipping &amp; returns</span></div><div><h4>FOLLOW ALONG</h4><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><Camera size={18} /> Instagram</a><p>Moments, memories, and everything in between.</p></div></div></div>
+      <div className="footer-top"><div className="footer-intro"><Brand light /><p>Fragrance is more than what you wear.<br />It&apos;s what you leave behind.</p></div><div className="footer-links"><div><h4>EXPLORE</h4><Link href="/shop">Shop all fragrances</Link><Link href="/#story">Our story</Link><Link href="/#experience">The experience</Link><Link href="/reviews">Reviews</Link></div><div><h4>SUPPORT</h4><a href="mailto:hello@3meem.com">Contact us</a><Link href="/checkout">Checkout</Link><span>Shipping &amp; returns</span></div><div><h4>FOLLOW ALONG</h4><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><Camera size={18} /> Instagram</a><p>Moments, memories, and everything in between.</p></div></div></div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} 3MEEM. ALL RIGHTS RESERVED.</span><span>CRAFTED TO BE REMEMBERED ✦</span></div>
     </footer>
     {isOpen && <div className="drawer-layer"><button className="drawer-backdrop" onClick={() => setIsOpen(false)} aria-label="Close shopping bag" /><aside className="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping bag"><div className="drawer-header"><div><span className="eyebrow">YOUR SELECTION</span><h2>Shopping Bag <span>({count})</span></h2></div><button className="icon-button" onClick={() => setIsOpen(false)} aria-label="Close shopping bag"><X size={22} strokeWidth={1.5} /></button></div>
