@@ -73,3 +73,29 @@
 .hero-bottom a svg{animation:hero-scroll-bounce 1.6s ease-in-out infinite}
 @keyframes hero-scroll-bounce{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
 @media(prefers-reduced-motion:reduce){.hero-bottom a svg{animation:none}}
+
+/* Center the standalone bottle in the hero; keep the gift box out of the composition. */
+.hero-image{opacity:0!important}
+.hero-product-wrap{
+  left:50%;
+  right:auto;
+  top:0;
+  bottom:0;
+  width:min(44vw,540px);
+  height:auto;
+  transform:translateX(-50%) perspective(1300px) rotateY(0deg);
+  transform-origin:50% 60%;
+}
+.hero-product{object-position:center center}
+@media(max-width:800px){
+  .hero-product-wrap{
+    left:50%;
+    right:auto;
+    top:auto;
+    bottom:0;
+    width:min(78vw,390px);
+    height:58%;
+    transform:translateX(-50%) perspective(1300px) rotateY(0deg);
+  }
+}
+@media(prefers-reduced-motion:reduce){.hero-product-wrap{transform:translateX(-50%)!important}}

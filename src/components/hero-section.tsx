@@ -54,13 +54,12 @@ export function HeroSection() {
         hero.style.setProperty("--hero-glow-opacity", String(0.3 + progress * 0.7));
         hero.style.setProperty("--hero-image-opacity", String(0.04 + progress * 0.06));
 
-        const translateX = progress * (mobile ? 14 : 26);
-        const translateY = progress * (mobile ? 122 : 210);
-        const translateZ = progress * (mobile ? -26 : -58);
-        const rotateX = progress * (mobile ? 5 : 8);
-        const rotateY = -7 + progress * (mobile ? 17 : 24);
-        const scale = 1 - progress * (mobile ? 0.055 : 0.08);
-        product.style.transform = `perspective(1300px) translate3d(${translateX}px, ${translateY}px, ${translateZ}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${scale})`;
+        const translateY = progress * (mobile ? 72 : 112);
+        const translateZ = progress * (mobile ? -20 : -42);
+        const rotateX = progress * (mobile ? 4 : 6);
+        const rotateY = progress * (mobile ? 8 : 12);
+        const scale = 1 - progress * (mobile ? 0.035 : 0.05);
+        product.style.transform = `translateX(-50%) perspective(1300px) translate3d(0, ${translateY}px, ${translateZ}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${scale})`;
       });
     };
 
@@ -78,7 +77,7 @@ export function HeroSection() {
     <Image src="/images/mishkat-product.jpeg" alt="Mishkat by 3MEEM, ruby-red perfume and gold gift box" fill priority className="hero-image" sizes="100vw" />
     <div className="hero-overlay" />
     <div className="hero-product-wrap" ref={productRef} aria-hidden="true">
-      <Image src="/images/mishkat-cutout.png" alt="" fill priority className="hero-product" sizes="(max-width: 800px) 90vw, 60vw" />
+      <Image src="/images/mishkat-bottle.png" alt="" fill priority className="hero-product" sizes="(max-width: 800px) 90vw, 60vw" />
     </div>
     <div className="hero-content">
       <div className="hero-kicker"><span className="kicker-line" /> INTRODUCING THE 3MEEM SIGNATURE</div>
