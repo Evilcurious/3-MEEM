@@ -10,7 +10,7 @@ import { formatPrice, getProduct } from "@/lib/products";
 
 export function Brand({ light = false }: { light?: boolean }) {
   return <Link href="/" aria-label="3MEEM home" className={`brand ${light ? "brand-light" : ""}`}>
-    <span className="brand-mark" lang="ar">م</span>
+    <Image src="/images/3meem-mark.png" alt="" width={48} height={48} className="brand-mark" />
     <span className="brand-name">3MEEM</span>
   </Link>;
 }

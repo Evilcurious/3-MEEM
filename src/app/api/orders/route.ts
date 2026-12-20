@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { orderItems, orders } from "@/db/schema";
 import { getProduct } from "@/lib/products";
 
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     const validLines = lines as { product: NonNullable<ReturnType<typeof getProduct>>; quantity: number }[];
     const subtotal = validLines.reduce((total, line) => total + line.product.price * line.quantity, 0);
     const shipping = subtotal >= 150 ? 0 : 12;
-    const orderId = await db.transaction(async (tx) => {
+    const orderId = await getDb().transaction(async (tx) => {
       const [order] = await tx.insert(orders).values({ firstName: body.firstName.trim(), lastName: body.lastName.trim(), email: body.email.trim(), phone: typeof body.phone === "string" ? body.phone.trim().slice(0, 60) : null, address: body.address.trim(), apartment: typeof body.apartment === "string" ? body.apartment.trim().slice(0, 255) : null, city: body.city.trim(), state: body.state.trim(), postalCode: body.postalCode.trim(), country: body.country.trim(), subtotal, shipping, total: subtotal + shipping, status: "placed" }).returning({ id: orders.id });
       await tx.insert(orderItems).values(validLines.map((line) => ({ orderId: order.id, productId: line.product.id, productName: line.product.name, quantity: line.quantity, unitPrice: line.product.price })));
       return order.id;

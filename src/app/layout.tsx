@@ -5,8 +5,8 @@ import { SiteShell } from "@/components/site-shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "3MEEM | Fragrance to Be Remembered",
-  description: "Discover 3MEEM, an evocative collection of luxury perfumes crafted to linger in memory. Explore signature scents, oud, amber and rose.",
+  title: "3MEEM | Mishkat Signature Fragrance",
+  description: "Meet Mishkat, the signature fragrance by 3MEEM. A ruby-red perfume with gold detailing, beautifully presented and made to be remembered.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
