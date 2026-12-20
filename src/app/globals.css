@@ -99,3 +99,68 @@
   }
 }
 @media(prefers-reduced-motion:reduce){.hero-product-wrap{transform:translateX(-50%)!important}}
+
+/* Review invitation */
+.reviews-section{
+  width:min(100% - 112px,1400px);
+  margin:0 auto;
+  padding:112px 0;
+  display:grid;
+  grid-template-columns:1fr minmax(330px,.8fr);
+  align-items:center;
+  gap:10%;
+}
+.reviews-copy h2{
+  margin:22px 0 22px;
+  color:var(--wine);
+  font:normal clamp(44px,5vw,72px)/1.04 Georgia,'Times New Roman',serif;
+  letter-spacing:-.05em;
+}
+.reviews-copy h2 em{font-style:italic}
+.reviews-copy>p{max-width:490px;color:#74685f;font-size:14px;line-height:1.9;margin:0}
+.review-invite{
+  position:relative;
+  padding:42px clamp(28px,4vw,56px);
+  background:#f1e9dd;
+  border:1px solid #e4d7c6;
+  box-shadow:0 22px 55px rgba(53,16,25,.07);
+}
+.review-quote-mark{color:var(--gold);margin-bottom:20px}
+.review-status{display:block;color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.2em}
+.review-invite h3{font:normal clamp(28px,3vw,40px)/1.1 Georgia,'Times New Roman',serif;color:var(--wine);margin:16px 0}
+.review-invite>p{color:#756a61;font-size:13px;line-height:1.8;margin:0 0 25px}
+.review-invite .button{min-height:49px;padding-inline:22px}
+
+/* Scroll-linked horizontal handoff: the hero sweeps left as the next content enters from the right. */
+.hero{transition:background .3s cubic-bezier(.22,1,.36,1)}
+.hero-overlay,.hero h1,.hero-kicker,.hero-content>p,.hero-subline,.hero-bottom,.hero-bottom a,.hero-cta{transition-duration:.24s}
+@supports (animation-timeline:view()){
+  @keyframes hero-sweep-left{
+    from{translate:0 0;opacity:1}
+    to{translate:-100vw 0;opacity:.82}
+  }
+  @keyframes reveal-from-right{
+    from{translate:clamp(28px,9vw,150px) 0;opacity:.25}
+    to{translate:0 0;opacity:1}
+  }
+  .hero{
+    animation:hero-sweep-left linear both;
+    animation-timeline:view();
+    animation-range:exit 0% exit 85%;
+  }
+  .marquee-strip,.collection-section{
+    animation:reveal-from-right linear both;
+    animation-timeline:view();
+  }
+  .marquee-strip{animation-range:entry 0% entry 100%}
+  .collection-section{animation-range:entry 0% entry 45%}
+}
+@media(max-width:800px){
+  .reviews-section{width:calc(100% - 48px);grid-template-columns:1fr;gap:35px;padding:78px 0}
+  .review-invite{padding:34px 27px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero{animation:none!important;translate:none!important}
+  .marquee-strip,.collection-section{animation:none!important;translate:none!important;opacity:1!important}
+  .hero{transition:none}
+}
