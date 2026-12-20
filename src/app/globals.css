@@ -36,3 +36,20 @@
 .hero-bottom{z-index:3}
 @media(max-width:800px){.hero-image{opacity:.08}.hero-overlay{background:linear-gradient(180deg,rgba(249,244,235,.94) 0%,rgba(248,239,226,.78) 43%,rgba(246,233,216,.1) 100%)}.hero-product-wrap{top:auto;right:-7%;bottom:-12%;width:min(88vw,560px);height:74%}}
 @media(prefers-reduced-motion:reduce){.hero-product{animation:none}.hero-product-wrap{transform:none!important;will-change:auto}}
+
+/* Scroll-synced top-to-bottom theme transition: ivory studio to 3MEEM wine */
+.hero{background:linear-gradient(180deg,var(--hero-theme-top,#f7efe2) 0%,var(--hero-theme-mid,#f7efe2) 52%,var(--hero-theme-bottom,#f7efe2) 100%);transition:background .12s linear}
+.hero::before{opacity:var(--hero-glow-opacity,1);transition:opacity .12s linear}
+.hero-image{opacity:var(--hero-image-opacity,.1)}
+.hero-overlay{background:linear-gradient(90deg,var(--hero-overlay-start,rgba(247,239,226,.32)) 0%,var(--hero-overlay-mid,rgba(247,239,226,.12)) 43%,transparent 100%);transition:background .12s linear}
+.hero h1{color:var(--hero-title,var(--wine));transition:color .12s linear}
+.hero-kicker{color:var(--hero-gold,#6e5745);transition:color .12s linear}
+.kicker-line{background:var(--hero-gold,#a27d51)}
+.hero-content>p{color:var(--hero-copy,#61544b);transition:color .12s linear}
+.hero-subline,.hero-bottom{color:var(--hero-bottom,var(--wine));transition:color .12s linear}
+.hero-subline .tiny-star{color:var(--hero-gold,var(--gold))}
+.hero-bottom a{border-color:var(--hero-bottom,var(--wine));color:var(--hero-bottom,var(--wine));transition:color .12s linear,border-color .12s linear}
+.hero-cta{background:var(--hero-cta-bg,var(--wine));border-color:var(--hero-cta-bg,var(--wine));color:var(--hero-cta-text,#fff);transition:background-color .12s linear,color .12s linear,border-color .12s linear,transform .2s}
+.hero-product-wrap{top:-1%;bottom:-19%;transform:perspective(1300px) rotateY(-7deg)}
+@media(max-width:800px){.hero-overlay{background:linear-gradient(180deg,var(--hero-overlay-start,rgba(247,239,226,.32)) 0%,var(--hero-overlay-mid,rgba(247,239,226,.12)) 43%,transparent 100%)}.hero-product-wrap{top:auto;bottom:-12%;height:74%}.hero-image{opacity:var(--hero-image-opacity,.08)}}
+@media(prefers-reduced-motion:reduce){.hero,.hero::before,.hero-overlay,.hero h1,.hero-kicker,.hero-content>p,.hero-subline,.hero-bottom,.hero-bottom a,.hero-cta{transition:none}}
