@@ -8,7 +8,7 @@
  * Lenis smooth wheel, settle-on-release), re-themed for the
  * 3MEEM Mishkat bottle: tea ingredients become perfume notes, the
  * funnel blends an essence drop, and the drop lands in the big
- * red Mishkat bottle whose gold spray head drops on like a lid
+ * red Mishkat bottle whose black cap drops on like a lid
  * before the bottle shrinks under the 3MEEM wordmark.
  */
 import Lenis from "lenis";
@@ -38,12 +38,12 @@ const FLOWER_R = { x: 1431, y: 363, w: 617, h: 789 };
 const CREST = 413 / 1152; // hill crest fraction of the dunes image
 
 /* Mishkat cutout slices (scripts/make-bottle-cutout.py) */
-const BODY_ASPECT = 1007 / 987; // h/w
-const SPRAY_ASPECT = 282 / 987; // h/w
+const BODY_ASPECT = 1045 / 993; // h/w
+const CAP_ASPECT = 236 / 993; // h/w (black cap slice)
 const DROP_ASPECT = 355 / 219;
 /* Scroll distance per story step, in viewport heights. The
-   Emberleaf spec uses 1; 0.65 makes the story move fast. */
-const STORY_STEP_FACTOR = 0.65;
+   Emberleaf spec uses 1; 1.3 is fast but smooth (0.65 felt jumpy/sticky, 1.8 felt slow). */
+const STORY_STEP_FACTOR = 1.3;
 
 /* Ingredient sprite boxes in the 2048x1152 sheet (x, y, w, h) */
 type IngrId = "rose" | "tea" | "peel" | "cassia" | "amber" | "card";
@@ -308,13 +308,13 @@ function buildStates(m: Metrics): States {
     pt(cx, bigTop + 0.2 * dropH * 0.8, dropW * 0.8, 0, 0),
   ];
 
-  /* --- Mishkat bottle (body + spray head) -------------------------- */
+  /* --- Mishkat bottle (body + cap) -------------------------- */
   const bigBodyTop = bigTop;
   const finalW = d ? 430 : 300;
-  const finalSprayH = finalW * SPRAY_ASPECT;
+  const finalSprayH = finalW * CAP_ASPECT;
   const finalSprayTop = d ? 258 : 300;
   const finalBodyTop = finalSprayTop + finalSprayH - 4;
-  const bigSprayH = m.bigW * SPRAY_ASPECT;
+  const bigSprayH = m.bigW * CAP_ASPECT;
   const sprayHiddenTop = m.ABOVE - bigSprayH - 30;
 
   const bottleBody: TopPt[] = [
@@ -574,7 +574,7 @@ export function StoryHome() {
       const sprayEl = els.current.bottleSpray;
       if (sprayEl) {
         sprayEl.style.width = `${m.bigW * m.u}px`;
-        sprayEl.style.height = `${m.bigW * SPRAY_ASPECT * m.u}px`;
+        sprayEl.style.height = `${m.bigW * CAP_ASPECT * m.u}px`;
       }
       // dunes canvas
       const dunesEl = canvasEls.current.dunes;
@@ -689,7 +689,7 @@ export function StoryHome() {
         el.style.opacity = `${v.o}`;
       };
       placeTop("bottleBody", st.bottleBody, BODY_ASPECT);
-      placeTop("bottleSpray", st.bottleSpray, SPRAY_ASPECT);
+      placeTop("bottleSpray", st.bottleSpray, CAP_ASPECT);
     }
 
     /* ---- scroll interaction ---------------------------------------- */
@@ -711,7 +711,7 @@ export function StoryHome() {
         return;
       }
       const dist = Math.abs(target - curP());
-      const dur = clamp(Math.max(0.25, dist * 0.55), 0.25, 0.9);
+      const dur = clamp(Math.max(0.3, dist * 0.8), 0.3, 1.2);
       settling = true;
       lenis.scrollTo(y, { duration: dur, easing: easeOut });
       window.setTimeout(() => { settling = false; }, dur * 1000 + 80);
@@ -721,8 +721,8 @@ export function StoryHome() {
     function settleTarget(P: number): number {
       const fl = Math.floor(P);
       const frac = P - fl;
-      if (moveDir > 0) return frac > 0.12 ? Math.min(7, fl + 1) : fl;
-      return frac < 0.88 ? fl : Math.min(7, fl + 1);
+      if (moveDir > 0) return frac > 0.22 ? Math.min(7, fl + 1) : fl;
+      return frac < 0.78 ? fl : Math.min(7, fl + 1);
     }
 
     function doSettle() {
@@ -736,7 +736,7 @@ export function StoryHome() {
         return;
       }
       const remaining = Math.abs(target - P);
-      const dur = Math.max(0.18, remaining * 0.55);
+      const dur = Math.max(0.3, remaining * 0.8);
       settling = true;
       lenis.scrollTo(y, { duration: dur, easing: easeOut });
       window.setTimeout(() => { settling = false; }, dur * 1000 + 80);
@@ -745,10 +745,7 @@ export function StoryHome() {
     const onWheel = () => {
       lastWheelAt = performance.now();
       settleDirty = true;
-      if (settling && lenis) {
-        settling = false;
-        try { lenis.scrollTo(window.scrollY, { immediate: true }); } catch { /* noop */ }
-      }
+      settling = false;
     };
     const onPointerDown = () => { pointerDown = true; };
     const onPointerUp = () => { pointerDown = false; lastChangeAt = performance.now(); };
@@ -783,7 +780,7 @@ export function StoryHome() {
     layout();
 
     if (!reduced) {
-      lenis = new Lenis({ lerp: 0.16, smoothWheel: true, syncTouch: false });
+      lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false });
     }
 
     window.addEventListener("wheel", onWheel, { passive: true });
@@ -851,8 +848,8 @@ export function StoryHome() {
       // Settle on release (140 ms idle, finger/mouse up)
       if (
         settleDirty && !settling && !pointerDown &&
-        now - lastChangeAt > 140 &&
-        (lastWheelAt === 0 || now - lastWheelAt > 140)
+        now - lastChangeAt > 220 &&
+        (lastWheelAt === 0 || now - lastWheelAt > 220)
       ) {
         doSettle();
       }
@@ -911,9 +908,9 @@ export function StoryHome() {
         </div>
 
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img data-story="bottleBody" src="/images/mishkat-body.png" alt="Mishkat by 3MEEM — red perfume bottle with gold 3MEEM lettering on a marble pedestal" draggable={false} className="story-bottle story-bottle-body" />
+        <img data-story="bottleBody" src="/images/mishkat-body.png" alt="Mishkat by 3MEEM — red perfume bottle with black and gold cap on a marble pedestal" draggable={false} className="story-bottle story-bottle-body" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img data-story="bottleSpray" src="/images/mishkat-spray.png" alt="" draggable={false} className="story-bottle story-bottle-spray" />
+        <img data-story="bottleSpray" src="/images/mishkat-cap.png" alt="" draggable={false} className="story-bottle story-bottle-spray" />
 
         <canvas data-story="fl_l" className="story-flower" />
         <canvas data-story="fl_r" className="story-flower" />
@@ -941,6 +938,8 @@ export function StoryHome() {
 
       <nav ref={navRef} className="story-nav" aria-label="3MEEM story navigation">
         <button type="button" className="story-brand" onClick={() => jumpRef.current(0)} aria-label="3MEEM — back to start">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/logo-meem.png" alt="" draggable={false} className="story-brand-mark" />
           3MEEM
         </button>
         <div className="story-nav-links">
