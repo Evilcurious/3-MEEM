@@ -16,7 +16,7 @@ export const products: Product[] = [
     id: "mishkat-signature",
     name: "Mishkat",
     subtitle: "The Signature Scent",
-    price: 145,
+    price: 3000,
     size: "100 ml / 3.4 fl oz",
     image: "/images/mishkat-photo.jpg",
     category: "Floral Amber",
@@ -26,10 +26,14 @@ export const products: Product[] = [
   },
 ];
 
+/* Prices are in Pakistani Rupees (PKR). */
+export const FREE_SHIPPING_THRESHOLD = 3000;
+export const SHIPPING_FEE = 250;
+
 export function getProduct(id: string) {
   return products.find((product) => product.id === id);
 }
 
 export function formatPrice(amount: number) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(amount);
+  return `PKR ${Math.round(amount).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
 }

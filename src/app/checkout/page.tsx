@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, LockKeyhole, ShoppingBag } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useCart } from "@/components/cart-provider";
-import { formatPrice, getProduct } from "@/lib/products";
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, formatPrice, getProduct } from "@/lib/products";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -15,7 +15,7 @@ export default function CheckoutPage() {
   const [error, setError] = useState("");
   const lines = items.map((item) => ({ ...item, product: getProduct(item.productId) })).filter((item) => item.product != null);
   const subtotal = lines.reduce((total, line) => total + line.product!.price * line.quantity, 0);
-  const shipping = subtotal >= 150 ? 0 : 12;
+  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
