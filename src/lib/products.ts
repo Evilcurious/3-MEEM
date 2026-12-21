@@ -42,6 +42,9 @@ export function formatPrice(amount: number) {
    format without the leading 0: 03245967221 -> 923245967221. */
 export const WHATSAPP_NUMBER = "923245967221";
 
+/* JazzCash account customers pay into (displayed in local format). */
+export const JAZZCASH_NUMBER = "03245967221";
+
 export function whatsappLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
