@@ -42,8 +42,8 @@ const BODY_ASPECT = 1045 / 993; // h/w
 const CAP_ASPECT = 236 / 993; // h/w (black cap slice)
 const DROP_ASPECT = 355 / 219;
 /* Scroll distance per story step, in viewport heights. The
-   Emberleaf spec uses 1; 1.3 is fast but smooth (0.65 felt jumpy/sticky, 1.8 felt slow). */
-const STORY_STEP_FACTOR = 1.3;
+   Emberleaf spec uses 1; 0.55 gives a ~5s full top-to-bottom scroll at a normal pace. */
+const STORY_STEP_FACTOR = 0.55;
 
 /* Ingredient sprite boxes in the 2048x1152 sheet (x, y, w, h) */
 type IngrId = "rose" | "tea" | "peel" | "cassia" | "amber" | "card";
@@ -711,7 +711,7 @@ export function StoryHome() {
         return;
       }
       const dist = Math.abs(target - curP());
-      const dur = clamp(Math.max(0.3, dist * 0.8), 0.3, 1.2);
+      const dur = clamp(Math.max(0.3, dist * 0.7), 0.3, 5);
       settling = true;
       lenis.scrollTo(y, { duration: dur, easing: easeOut });
       window.setTimeout(() => { settling = false; }, dur * 1000 + 80);
@@ -736,7 +736,7 @@ export function StoryHome() {
         return;
       }
       const remaining = Math.abs(target - P);
-      const dur = Math.max(0.3, remaining * 0.8);
+      const dur = Math.max(0.25, remaining * 0.65);
       settling = true;
       lenis.scrollTo(y, { duration: dur, easing: easeOut });
       window.setTimeout(() => { settling = false; }, dur * 1000 + 80);
@@ -780,7 +780,7 @@ export function StoryHome() {
     layout();
 
     if (!reduced) {
-      lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false });
+      lenis = new Lenis({ lerp: 0.12, smoothWheel: true, syncTouch: false });
     }
 
     window.addEventListener("wheel", onWheel, { passive: true });
