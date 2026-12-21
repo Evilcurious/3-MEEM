@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * 3MEEM — "Leave Memory" scroll story.
+ * 3MEEM scroll story with a "3MEEM" hero headline.
  *
  * A faithful adaptation of the Emberleaf "Taste Autumn" 8-state
  * scroll-scrubbed page (fixed stage, Figma Smart-Animate states,
@@ -41,6 +41,9 @@ const CREST = 413 / 1152; // hill crest fraction of the dunes image
 const BODY_ASPECT = 1007 / 987; // h/w
 const SPRAY_ASPECT = 282 / 987; // h/w
 const DROP_ASPECT = 355 / 219;
+/* Scroll distance per story step, in viewport heights. The
+   Emberleaf spec uses 1; 1.8 slows the story progression down. */
+const STORY_STEP_FACTOR = 1.8;
 
 /* Ingredient sprite boxes in the 2048x1152 sheet (x, y, w, h) */
 type IngrId = "rose" | "tea" | "peel" | "cassia" | "amber" | "card";
@@ -336,7 +339,7 @@ function buildStates(m: Metrics): States {
 
   /* --- headline / dunes / flowers ---------------------------------- */
   const hx = d ? 92 : 22;
-  const hy = d ? 224 : 272;
+  const hy = 298; // single line: crest cuts across its lower third
   const dunesRestTopF = (m.dunesRestTopPx - m.oy) / m.u;
   const down = m.BELOW - dunesRestTopF + 40;
   const headline = [
@@ -405,7 +408,7 @@ export function StoryHome() {
 
     const metricsRef: { current: Metrics | null } = { current: null };
     const statesRef: { current: States | null } = { current: null };
-    const stepRef = { px: Math.max(320, window.innerHeight) };
+    const stepRef = { px: Math.max(320, window.innerHeight * STORY_STEP_FACTOR) };
     const lastWidthRef = { w: window.innerWidth };
     const processed: {
       dunes?: HTMLCanvasElement;
@@ -510,7 +513,7 @@ export function StoryHome() {
       const m = computeMetrics();
       const widthChanged = m.vw !== lastWidthRef.w;
       if (widthChanged) {
-        stepRef.px = Math.max(320, m.vh);
+        stepRef.px = Math.max(320, m.vh * STORY_STEP_FACTOR);
         lastWidthRef.w = m.vw;
       }
       metricsRef.current = m;
@@ -884,8 +887,7 @@ export function StoryHome() {
         <div data-story="bgProd" className="story-bg story-bg-prod" />
 
         <h1 data-story="headline" className="story-headline">
-          <span>LEAVE A</span>
-          <span>MEMORY</span>
+          <span>3MEEM</span>
         </h1>
         <div data-story="essence" className="story-essence">ESSENCE</div>
         <div data-story="mark" className="story-mark">3MEEM</div>
