@@ -42,8 +42,8 @@ const BODY_ASPECT = 1007 / 987; // h/w
 const SPRAY_ASPECT = 282 / 987; // h/w
 const DROP_ASPECT = 355 / 219;
 /* Scroll distance per story step, in viewport heights. The
-   Emberleaf spec uses 1; 1.8 slows the story progression down. */
-const STORY_STEP_FACTOR = 1.8;
+   Emberleaf spec uses 1; 0.65 makes the story move fast. */
+const STORY_STEP_FACTOR = 0.65;
 
 /* Ingredient sprite boxes in the 2048x1152 sheet (x, y, w, h) */
 type IngrId = "rose" | "tea" | "peel" | "cassia" | "amber" | "card";
@@ -645,7 +645,7 @@ export function StoryHome() {
       const headEl = els.current.headline;
       if (headEl) {
         const a = st.headline[i], b = st.headline[i + 1];
-        const loadT = readyAt === null ? 0 : easeOut(clamp((now - readyAt) / 1000, 0, 1));
+        const loadT = readyAt === null ? 0 : easeOut(clamp((now - readyAt) / 450, 0, 1));
         headEl.style.transform =
           `translate3d(${px(a.tx + (b.tx - a.tx) * f)}px,${py(lerp(a.ty, b.ty, f)) + (1 - loadT) * 24}px,0)`;
         headEl.style.opacity = `${lerp(a.o, b.o, f) * loadT}`;
@@ -711,7 +711,7 @@ export function StoryHome() {
         return;
       }
       const dist = Math.abs(target - curP());
-      const dur = clamp(Math.max(0.35, dist * 1.0), 0.35, 1.6);
+      const dur = clamp(Math.max(0.25, dist * 0.55), 0.25, 0.9);
       settling = true;
       lenis.scrollTo(y, { duration: dur, easing: easeOut });
       window.setTimeout(() => { settling = false; }, dur * 1000 + 80);
@@ -736,7 +736,7 @@ export function StoryHome() {
         return;
       }
       const remaining = Math.abs(target - P);
-      const dur = Math.max(0.25, remaining * 1.0);
+      const dur = Math.max(0.18, remaining * 0.55);
       settling = true;
       lenis.scrollTo(y, { duration: dur, easing: easeOut });
       window.setTimeout(() => { settling = false; }, dur * 1000 + 80);
@@ -783,7 +783,7 @@ export function StoryHome() {
     layout();
 
     if (!reduced) {
-      lenis = new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false });
+      lenis = new Lenis({ lerp: 0.16, smoothWheel: true, syncTouch: false });
     }
 
     window.addEventListener("wheel", onWheel, { passive: true });
