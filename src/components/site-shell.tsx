@@ -24,6 +24,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
   useEffect(() => { setMobileOpen(false); setIsOpen(false); }, [pathname, setIsOpen]);
   useEffect(() => { document.body.style.overflow = isOpen ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [isOpen]);
 
+  // The home page is a fullscreen fixed-stage story with its own nav.
+  if (pathname === "/") return <>{children}</>;
+
   return <>
     <div className="announcement">COMPLIMENTARY SHIPPING ON ORDERS OVER $150 <span className="announcement-star">✦</span> A LITTLE LUXURY, DELIVERED</div>
     <header className="site-header">
