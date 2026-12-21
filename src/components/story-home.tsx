@@ -397,6 +397,10 @@ export function StoryHome() {
       if (el instanceof HTMLCanvasElement) canvasEls.current[id] = el;
     });
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    // Mobile touch was already perfect; laptop wheel needs a boost to
+    // cover the same story distance per gesture as a finger swipe.
+    const settleIdleMs = coarsePointer ? 220 : 160;
 
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
@@ -780,7 +784,12 @@ export function StoryHome() {
     layout();
 
     if (!reduced) {
-      lenis = new Lenis({ lerp: 0.12, smoothWheel: true, syncTouch: false });
+      lenis = new Lenis({
+        lerp: coarsePointer ? 0.12 : 0.18,
+        wheelMultiplier: coarsePointer ? 1 : 1.8,
+        smoothWheel: true,
+        syncTouch: false,
+      });
     }
 
     window.addEventListener("wheel", onWheel, { passive: true });
@@ -848,8 +857,8 @@ export function StoryHome() {
       // Settle on release (140 ms idle, finger/mouse up)
       if (
         settleDirty && !settling && !pointerDown &&
-        now - lastChangeAt > 220 &&
-        (lastWheelAt === 0 || now - lastWheelAt > 220)
+        now - lastChangeAt > settleIdleMs &&
+        (lastWheelAt === 0 || now - lastWheelAt > settleIdleMs)
       ) {
         doSettle();
       }
