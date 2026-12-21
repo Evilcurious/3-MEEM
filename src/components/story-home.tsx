@@ -44,6 +44,15 @@ const DROP_ASPECT = 355 / 219;
 /* Scroll distance per story step, in viewport heights. The
    Emberleaf spec uses 1; 0.55 gives a ~5s full top-to-bottom scroll at a normal pace. */
 const STORY_STEP_FACTOR = 0.55;
+/* Wheel tuning, identical in every browser: Firefox was the reference
+   ("perfect"), Chrome/Brave felt slow because (a) the template's global
+   `scroll-behavior:smooth` compounded with Lenis there — now disabled on
+   the story page in CSS — and (b) line-mode wheel deltas were converted
+   at 16.7px/line. One standard notch is ~3 lines ≈ 100px, so line-mode
+   deltas are normalised at 100/3 px per line (see virtualScroll below). */
+const WHEEL_LERP = 0.18;
+const WHEEL_MULTIPLIER = 1.8;
+const LINE_HEIGHT_PX = 100 / 3;
 
 /* Ingredient sprite boxes in the 2048x1152 sheet (x, y, w, h) */
 type IngrId = "rose" | "tea" | "peel" | "cassia" | "amber" | "card";
@@ -398,9 +407,14 @@ export function StoryHome() {
     });
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
-    // Mobile touch was already perfect; laptop wheel needs a boost to
-    // cover the same story distance per gesture as a finger swipe.
-    const settleIdleMs = coarsePointer ? 220 : 160;
+    // Settle timing only: touch-only devices get the gentler 220ms idle.
+    // A touchscreen laptop still "has" a fine pointer (trackpad/mouse),
+    // so it must not fall into the coarse profile — `pointer: coarse`
+    // alone misreports hybrids, and browsers disagree on the primary
+    // device. Wheel speed itself is now identical for every pointer.
+    const touchOnly =
+      coarsePointer && !window.matchMedia("(any-pointer: fine)").matches;
+    const settleIdleMs = touchOnly ? 220 : 160;
 
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
@@ -785,10 +799,39 @@ export function StoryHome() {
 
     if (!reduced) {
       lenis = new Lenis({
-        lerp: coarsePointer ? 0.12 : 0.18,
-        wheelMultiplier: coarsePointer ? 1 : 1.8,
+        // Same wheel profile on every device/browser (touch scrolling is
+        // native with syncTouch:false, so phones are unaffected).
+        lerp: WHEEL_LERP,
+        wheelMultiplier: WHEEL_MULTIPLIER,
         smoothWheel: true,
         syncTouch: false,
+        // Normalise line-mode wheel deltas (DOM_DELTA_LINE) to the same
+        // ~100px-per-notch travel pixel-mode browsers deliver, instead
+        // of Lenis's 16.7px/line which halves the travel. Pixel-mode
+        // events (Chrome/Brave/Firefox-as-delivered) pass through.
+        virtualScroll: (data) => {
+          const event = data.event as WheelEvent;
+          if (
+            !lenis ||
+            lenis.isStopped ||
+            event.type !== "wheel" ||
+            event.ctrlKey ||
+            event.deltaMode !== 1 ||
+            event.deltaY === 0
+          ) {
+            return true;
+          }
+          event.preventDefault();
+          settling = false;
+          settleDirty = true;
+          lastWheelAt = performance.now();
+          const delta = event.deltaY * LINE_HEIGHT_PX * WHEEL_MULTIPLIER;
+          lenis.scrollTo(lenis.targetScroll + delta, {
+            lerp: WHEEL_LERP,
+            programmatic: false,
+          });
+          return false;
+        },
       });
     }
 
@@ -892,9 +935,7 @@ export function StoryHome() {
         <div data-story="bgField" className="story-bg story-bg-field" />
         <div data-story="bgProd" className="story-bg story-bg-prod" />
 
-        <h1 data-story="headline" className="story-headline">
-          <span>3MEEM</span>
-        </h1>
+        <h1 data-story="headline" className="story-headline">3MEEM</h1>
         <div data-story="essence" className="story-essence">ESSENCE</div>
         <div data-story="mark" className="story-mark">3MEEM</div>
         <div data-story="markSub" className="story-mark-sub" lang="ar">
