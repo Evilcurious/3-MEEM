@@ -952,10 +952,9 @@ export function StoryHome() {
           3MEEM
         </button>
         <div className="story-nav-links">
-          <button type="button" onClick={() => jumpRef.current(1)}>NOTES</button>
-          <button type="button" onClick={() => jumpRef.current(3)}>ESSENCE</button>
-          <button type="button" onClick={() => jumpRef.current(7)}>MISHKAT</button>
           <Link href="/shop">SHOP</Link>
+          <Link href="/reviews">REVIEWS</Link>
+          <Link href="/about">ABOUT US</Link>
         </div>
       </nav>
     </div>

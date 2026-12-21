@@ -31,7 +31,10 @@ html:has(.story-root)::-webkit-scrollbar{display:none}
 .story-headline span{display:block}
 .story-essence{z-index:3;opacity:0;color:var(--white);white-space:nowrap;line-height:1;letter-spacing:.01em}
 .story-mark{z-index:3;opacity:0;color:var(--ink);white-space:nowrap;line-height:1;letter-spacing:.04em}
-.story-headline,.story-mark{background:linear-gradient(180deg,#7a4d00 0%,#c99700 30%,#ffe27a 52%,#d4a017 72%,#8a5a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.story-headline,.story-mark{color:#b8860b}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+.story-headline,.story-mark{background:linear-gradient(180deg,#7a4d00 0%,#c99700 30%,#ffe27a 52%,#d4a017 72%,#8a5a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+}
 .story-mark-sub{z-index:3;color:var(--ink);white-space:nowrap;line-height:1;letter-spacing:.18em;opacity:0}
 .story-dunes{z-index:4;left:50%;top:0}
 .story-sprite{z-index:5;opacity:0;background-repeat:no-repeat}
