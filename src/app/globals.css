@@ -90,9 +90,23 @@ html:has(.story-root)::-webkit-scrollbar{display:none}
 .shop-toolbar{margin-bottom:18px}
 .shop-grid{grid-template-columns:minmax(280px,360px);justify-content:center}
 .shop-message{margin-top:44px;padding:36px 20px}
+/* Mobile shop: exactly one product at a time — a single centred column
+   sized against the small viewport (38dvh cap) so the whole card,
+   price and link included, fits one phone screen without scrolling. */
+@media(max-width:800px){
+  .shop-grid{grid-template-columns:minmax(230px,min(320px,88vw,38dvh));justify-content:center}
+}
 @media(max-width:640px){
-  .shop-hero{padding:30px 16px 20px}
-  .shop-content{padding-top:20px;padding-bottom:48px}
-  .shop-grid{grid-template-columns:minmax(240px,340px);justify-content:center}
-  .shop-message{margin-top:32px}
+  .shop-hero{padding:20px 16px 12px}
+  .shop-hero h1{font-size:clamp(27px,8vw,34px);margin:8px 0 6px}
+  .shop-hero p{font-size:12px}
+  .shop-hero .interior-hero-ornament{display:none}
+  .shop-content{padding-top:14px;padding-bottom:40px}
+  .shop-toolbar{padding-bottom:10px;margin-bottom:12px}
+  .shop-grid{grid-template-columns:minmax(230px,min(320px,88vw,38dvh));justify-content:center}
+  .shop-grid .product-image-wrap{aspect-ratio:.86}
+  .shop-grid .product-meta{margin:10px 0 8px}
+  .shop-grid .product-title-row h3{font-size:24px}
+  .shop-grid .product-view{margin-top:10px}
+  .shop-message{margin-top:28px;padding:26px 16px}
 }
