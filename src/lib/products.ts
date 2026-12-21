@@ -37,3 +37,11 @@ export function getProduct(id: string) {
 export function formatPrice(amount: number) {
   return `PKR ${Math.round(amount).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
 }
+
+/* Orders are confirmed on WhatsApp. wa.me needs the international
+   format without the leading 0: 03245967221 -> 923245967221. */
+export const WHATSAPP_NUMBER = "923245967221";
+
+export function whatsappLink(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
