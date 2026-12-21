@@ -146,3 +146,11 @@ html:has(.story-root)::-webkit-scrollbar{display:none}
   .jazzcash-grid{grid-template-columns:1fr;justify-items:center;text-align:center}
   .jazzcash-box{padding:16px}
 }
+
+/* Brand lockup everywhere = homepage logo: gold meem symbol image +
+   bold black 3MEEM (cream on the dark footer). */
+.brand-name{color:#1d1509}
+.brand-mark-img{height:36px;width:auto;display:block;flex:none}
+@media(max-width:600px){
+  .brand-mark-img{height:30px}
+}

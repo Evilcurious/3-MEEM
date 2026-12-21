@@ -10,7 +10,8 @@ import { FREE_SHIPPING_THRESHOLD, formatPrice, getProduct } from "@/lib/products
 
 export function Brand({ light = false }: { light?: boolean }) {
   return <Link href="/" aria-label="3MEEM home" className={`brand ${light ? "brand-light" : ""}`}>
-    <span className="brand-mark" lang="ar">م</span>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/images/logo-meem.png" alt="" draggable={false} className="brand-mark-img" />
     <span className="brand-name">3MEEM</span>
   </Link>;
 }
