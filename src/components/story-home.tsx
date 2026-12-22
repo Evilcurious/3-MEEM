@@ -14,7 +14,7 @@
 import Lenis from "lenis";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { formatPrice, getProduct } from "@/lib/products";
+import { getProduct } from "@/lib/products";
 
 /* ------------------------------------------------------------------ */
 /* Assets (Higgsfield proxy, Access-Control-Allow-Origin: *)          */
@@ -970,7 +970,7 @@ export function StoryHome() {
           href="/products/mishkat-signature"
           className="story-cta"
         >
-          SHOP MISHKAT{product ? ` — ${formatPrice(product.price)}` : ""}
+          3 Meems Mishkat{product ? ` - ${product.price} pkr` : ""}
         </Link>
 
         <div data-story="hint" className="story-hint" aria-hidden="true">
