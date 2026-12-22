@@ -5,8 +5,8 @@ import { SiteShell } from "@/components/site-shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "3MEEMS — Mishkat",
-  description: "Scroll through the making of Mishkat: rose, black tea, bergamot, cassia, amber and cardamom blended into a golden essence and bottled in the signature red 3MEEMS flacon.",
+  title: "3MEEM — Mishkat",
+  description: "Scroll through the making of Mishkat: rose, black tea, bergamot, cassia, amber and cardamom blended into a golden essence and bottled in the signature red 3MEEM flacon.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
