@@ -14,7 +14,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
     <link rel="preconnect" href="https://images.higgs.ai" />
-    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Marcellus&family=Playfair+Display:wght@800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Marcellus&display=swap" rel="stylesheet" />
     <link rel="icon" href="/images/logo-meem.png" />
   </head><body><CartProvider><SiteShell>{children}</SiteShell></CartProvider></body></html>;
 }
