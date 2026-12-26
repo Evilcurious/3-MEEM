@@ -347,7 +347,7 @@ function buildStates(m: Metrics): States {
   centre.cta = [...rep<Pt>(pt(cx, ctaY + 16, 400, 0, 0), 7), pt(cx, ctaY, 400, 0, 1)];
 
   /* --- headline / dunes / flowers ---------------------------------- */
-  const hx = d ? 92 : 22;
+  const hx = d ? 460 : 22; // lockup centered: (1440-520)/2 desk, (390-346)/2 portrait
   const hy = d ? 80 : 148; // lockup artwork sits just above the dune crest
   const dunesRestTopF = (m.dunesRestTopPx - m.oy) / m.u;
   const down = m.BELOW - dunesRestTopF + 40;
