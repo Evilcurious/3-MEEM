@@ -473,7 +473,7 @@ export function StoryHome() {
 
       return {
         desk, vw, vh, W, H, u, ox, oy, spread, BELOW, ABOVE, hill,
-        headlineFsF: desk ? 148 : 72,
+        headlineFsF: desk ? 158 : 94,
         essenceFsF,
         markFsF,
         labelFsPx: desk ? Math.max(11, 22 * u) : Math.max(11, 14 * u),
@@ -876,6 +876,7 @@ export function StoryHome() {
         await Promise.all([
           document.fonts.load('148px Marcellus'),
           document.fonts.load('80px Marcellus'),
+          document.fonts.load('800 100px "Playfair Display"'),
         ]);
       } catch { /* fallback fonts are fine */ }
     })();
@@ -935,7 +936,23 @@ export function StoryHome() {
         <div data-story="bgField" className="story-bg story-bg-field" />
         <div data-story="bgProd" className="story-bg story-bg-prod" />
 
-        <h1 data-story="headline" className="story-headline">3MEEM</h1>
+        <h1 data-story="headline" className="story-headline">
+          <span className="hl-decor hl-smoke hl-smoke-l" aria-hidden="true" />
+          <span className="hl-decor hl-smoke hl-smoke-r" aria-hidden="true" />
+          <svg className="hl-decor hl-bottle" viewBox="0 0 100 112" aria-hidden="true">
+            <rect x="35" y="2" width="30" height="16" fill="#b8860b" />
+            <rect x="43" y="18" width="14" height="7" fill="none" stroke="#a87b12" strokeWidth="3" />
+            <path d="M20 110 V48 Q20 32 37 27 L43 25 H57 L63 27 Q80 32 80 48 V110 Z" fill="none" stroke="#a87b12" strokeWidth="3" />
+          </svg>
+          <span className="hl-decor hl-line hl-line-l" aria-hidden="true" />
+          <span className="hl-decor hl-line hl-line-r" aria-hidden="true" />
+          3MEEM
+          <span className="hl-decor hl-rule hl-rule-l" aria-hidden="true" />
+          <span className="hl-decor hl-rule hl-rule-r" aria-hidden="true" />
+          <svg className="hl-decor hl-drop" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 C12 2 4.5 11.5 4.5 16.8 a7.5 7.5 0 0 0 15 0 C19.5 11.5 12 2 12 2Z" fill="#b8860b" />
+          </svg>
+        </h1>
         <div data-story="essence" className="story-essence">ESSENCE</div>
         <div data-story="mark" className="story-mark">3MEEM</div>
         <div data-story="markSub" className="story-mark-sub" lang="ar">
