@@ -17,7 +17,7 @@ export const products: Product[] = [
     name: "Mishkat",
     subtitle: "The Signature Scent",
     price: 3000,
-    size: "100 ml / 3.4 fl oz",
+    size: "50 ml / 1.7 fl oz",
     image: "/images/mishkat-photo.jpg",
     category: "Floral Amber",
     badge: "BESTSELLER",

@@ -233,3 +233,17 @@ html:has(.story-root)::-webkit-scrollbar{display:none}
 .jazzcash-box::after{animation-delay:1.4s}
 .notes-card::after{animation-delay:2.4s}
 .site-footer::after{animation-delay:3s}
+
+/* Mobile header clean-up: the desktop glass bar must stay hidden on small
+   screens (the one-glass-bar rule above would otherwise resurrect it and
+   break the menu / logo / bag row). Nav lives in the hamburger glass panel. */
+@media(max-width:800px){
+  .header-nav{display:none}
+  .mobile-nav a{text-transform:uppercase}
+}
+.story-nav-links a,.header-nav a{white-space:nowrap}
+@media(max-width:480px){
+  .story-nav-links{max-width:96vw}
+  .story-nav-links a{padding:.5em .65em}
+  .announcement{font-size:7.5px;letter-spacing:.06em;padding:0 8px}
+}
