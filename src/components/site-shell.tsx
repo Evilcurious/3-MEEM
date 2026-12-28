@@ -12,7 +12,8 @@ export function Brand({ light = false }: { light?: boolean }) {
   return <Link href="/" aria-label="3MEEM home" className={`brand ${light ? "brand-light" : ""}`}>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src="/images/logo-meem.png" alt="" draggable={false} className="brand-mark-img" />
-    <span className="brand-name">3MEEM</span>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/images/wordmark-gold.png" alt="" draggable={false} className="brand-wordmark-img" />
   </Link>;
 }
 

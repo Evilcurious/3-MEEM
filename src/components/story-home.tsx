@@ -347,8 +347,8 @@ function buildStates(m: Metrics): States {
   centre.cta = [...rep<Pt>(pt(cx, ctaY + 16, 400, 0, 0), 7), pt(cx, ctaY, 400, 0, 1)];
 
   /* --- headline / dunes / flowers ---------------------------------- */
-  const hx = d ? 460 : 22; // lockup centered: (1440-520)/2 desk, (390-346)/2 portrait
-  const hy = d ? 80 : 148; // lockup artwork sits just above the dune crest
+  const hx = d ? 420 : 12; // wordmark centered: (1440-600)/2 desk, (390-366)/2 portrait
+  const hy = d ? 154 : 183; // wordmark centered between nav and dune crest
   const dunesRestTopF = (m.dunesRestTopPx - m.oy) / m.u;
   const down = m.BELOW - dunesRestTopF + 40;
   const headline = [
@@ -564,7 +564,7 @@ export function StoryHome() {
       };
       set("headline", "font-size", `${m.headlineFsF * m.u}px`);
       const lockImg = els.current.headline?.firstElementChild as HTMLElement | null;
-      if (lockImg) lockImg.style.width = `${(m.desk ? 520 : 346) * m.u}px`;
+      if (lockImg) lockImg.style.width = `${(m.desk ? 600 : 366) * m.u}px`;
       set("essence", "font-size", `${m.essenceFsF * m.u}px`);
       set("mark", "font-size", `${m.markFsF * m.u}px`);
       set("markSub", "font-size", `${Math.max(11, m.subFsF * m.u)}px`);
@@ -938,10 +938,13 @@ export function StoryHome() {
         <div data-story="bgProd" className="story-bg story-bg-prod" />
 
         <h1 data-story="headline" className="story-headline">
-          <img className="hl-lockup" src="/images/hero-lockup.png" alt="3MEEM — MISHKAT" draggable={false} />
+          <img className="hl-lockup" src="/images/wordmark-gold.png" alt="3MEEM" draggable={false} />
         </h1>
         <div data-story="essence" className="story-essence">ESSENCE</div>
-        <div data-story="mark" className="story-mark">3MEEM</div>
+        <div data-story="mark" className="story-mark" role="img" aria-label="3MEEM">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="mark-word" src="/images/wordmark-gold.png" alt="" draggable={false} />
+        </div>
         <div data-story="markSub" className="story-mark-sub" lang="ar">
           MISHKAT&nbsp;&nbsp;·&nbsp;&nbsp;مشكاة&nbsp;&nbsp;·&nbsp;&nbsp;EAU DE PARFUM
         </div>
@@ -994,7 +997,8 @@ export function StoryHome() {
         <button type="button" className="story-brand" onClick={() => jumpRef.current(0)} aria-label="3MEEM — back to start">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/logo-meem.png" alt="" draggable={false} className="story-brand-mark" />
-          3MEEM
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/wordmark-gold.png" alt="" draggable={false} className="story-brand-word" />
         </button>
         <div className="story-nav-links">
           <Link href="/shop">SHOP</Link>
