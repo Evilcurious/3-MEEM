@@ -34,12 +34,12 @@ pad = 3
 ca = ca[max(0, int(ys.min()) - pad):int(ys.max()) + pad + 1,
         max(0, int(xs.min()) - pad):int(xs.max()) + pad + 1]
 bottle = Image.fromarray(ca.astype(np.uint8), "RGBA")
-bw = 180  # slightly larger than the lockup original (172 in a 654 word)
+bw = 245  # big hero bottle: 37% of the word width, cap prominent on the letters
 bottle = bottle.resize((bw, round(bottle.size[1] * bw / bottle.size[0])), Image.LANCZOS)
 print(f"bottle {bottle.size} from crop {ca.shape}")
 
 W = word.size[0] + 32
-overlap = 18  # bottle sides land on the letter tops, letters drawn over
+overlap = 22  # bottle sides land on the letter tops, letters drawn over
 H = 14 + bottle.size[1] + word.size[1] - overlap + 14
 canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 canvas.alpha_composite(bottle, ((W - bw) // 2, 14))

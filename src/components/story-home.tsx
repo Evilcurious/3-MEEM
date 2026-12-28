@@ -351,7 +351,7 @@ function buildStates(m: Metrics): States {
 
   /* --- headline / dunes / flowers ---------------------------------- */
   const hx = d ? 420 : 12; // wordmark centered: (1440-600)/2 desk, (390-366)/2 portrait
-  const hy = d ? 105 : 154; // wordmark+bottle centered between nav and dune crest
+  const hy = d ? 95 : 146; // wordmark+big bottle centered between nav and dune crest
   const dunesRestTopF = (m.dunesRestTopPx - m.oy) / m.u;
   const down = m.BELOW - dunesRestTopF + 40;
   const headline = [
