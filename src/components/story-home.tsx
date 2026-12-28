@@ -348,7 +348,7 @@ function buildStates(m: Metrics): States {
 
   /* --- headline / dunes / flowers ---------------------------------- */
   const hx = d ? 420 : 12; // wordmark centered: (1440-600)/2 desk, (390-366)/2 portrait
-  const hy = d ? 154 : 183; // wordmark centered between nav and dune crest
+  const hy = d ? 105 : 154; // wordmark+bottle centered between nav and dune crest
   const dunesRestTopF = (m.dunesRestTopPx - m.oy) / m.u;
   const down = m.BELOW - dunesRestTopF + 40;
   const headline = [
@@ -938,7 +938,7 @@ export function StoryHome() {
         <div data-story="bgProd" className="story-bg story-bg-prod" />
 
         <h1 data-story="headline" className="story-headline">
-          <img className="hl-lockup" src="/images/wordmark-gold.png" alt="3MEEM" draggable={false} />
+          <img className="hl-lockup" src="/images/hero-gold.png" alt="3MEEM" draggable={false} />
         </h1>
         <div data-story="essence" className="story-essence">ESSENCE</div>
         <div data-story="mark" className="story-mark" role="img" aria-label="3MEEM">
