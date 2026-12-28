@@ -5,21 +5,28 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, LockKeyhole, ShoppingBag } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useCart } from "@/components/cart-provider";
-import { FREE_SHIPPING_THRESHOLD, JAZZCASH_NUMBER, SHIPPING_FEE, formatPrice, getProduct, whatsappLink } from "@/lib/products";
+import { FREE_SHIPPING_THRESHOLD, JAZZCASH_ACCOUNT_TITLE, JAZZCASH_NUMBER, MEEZAN_BANK, SHIPPING_FEE, formatPrice, getProduct, whatsappLink } from "@/lib/products";
 
 export default function CheckoutPage() {
   const { items } = useCart();
   const [error, setError] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<"cod" | "jazzcash">("cod");
+  const [paymentMethod, setPaymentMethod] = useState<"cod" | "meezan" | "jazzcash">("cod");
+  const [copied, setCopied] = useState("");
   const [screenshotName, setScreenshotName] = useState("");
   const [screenshotPreview, setScreenshotPreview] = useState<string | null>(null);
   const lines = items.map((item) => ({ ...item, product: getProduct(item.productId) })).filter((item) => item.product != null);
   const subtotal = lines.reduce((total, line) => total + line.product!.price * line.quantity, 0);
   const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
 
+  function copyText(key: string, value: string) {
+    navigator.clipboard?.writeText(value).catch(() => {});
+    setCopied(key);
+    window.setTimeout(() => setCopied(""), 1800);
+  }
+
   // Checkout hands off to WhatsApp: the filled-in customer details,
   // address, items and totals are sent as one ready-to-send message
-  // to the store number (03245967221).
+  // to the store number (03055155901).
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!lines.length) return;
@@ -30,15 +37,27 @@ export default function CheckoutPage() {
     const address = [info.address, info.apartment, [info.city, info.state, info.postalCode].filter(Boolean).join(" "), info.country].filter(Boolean).join("\n");
     const orderLines = lines.map((line) => `- ${line.product!.name} (${line.product!.subtitle}) x${line.quantity} — ${formatPrice(line.product!.price * line.quantity)}`).join("\n");
     const sentAt = info.sentAt ? new Date(info.sentAt).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }) : "—";
-    const paymentLines = paymentMethod === "jazzcash" ? [
-      "",
-      "Payment: JazzCash (paid in advance)",
-      `JazzCash number paid: ${JAZZCASH_NUMBER}`,
+    const advanceLines = [
       `Transaction ID: ${info.transactionId ?? ""}`,
       `Sender account name: ${info.payerName ?? ""}`,
       `Sender account number: ${info.payerNumber ?? ""}`,
       `Payment sent at: ${sentAt}`,
       screenshotName ? `Payment screenshot: ${screenshotName} (attached in this chat)` : "Payment screenshot: attached in this chat",
+    ];
+    const paymentLines = paymentMethod === "meezan" ? [
+      "",
+      "Payment: Meezan Bank transfer (paid in advance)",
+      `Bank: ${MEEZAN_BANK.name}`,
+      `Account title: ${MEEZAN_BANK.accountTitle}`,
+      `Account number paid: ${MEEZAN_BANK.accountNumber}`,
+      `IBAN paid: ${MEEZAN_BANK.iban}`,
+      ...advanceLines,
+    ] : paymentMethod === "jazzcash" ? [
+      "",
+      "Payment: JazzCash / Easypaisa (paid in advance)",
+      `Account title: ${JAZZCASH_ACCOUNT_TITLE}`,
+      `Number paid: ${JAZZCASH_NUMBER}`,
+      ...advanceLines,
     ] : ["", "Payment: Cash on delivery"];
     const message = [
       "New order — 3MEEM",
@@ -65,23 +84,36 @@ export default function CheckoutPage() {
   return <main className="checkout-page"><div className="checkout-heading section-container"><Link href="/shop" className="back-link"><ArrowLeft size={16} /> CONTINUE SHOPPING</Link><span className="eyebrow eyebrow-gold">A THOUGHTFUL FINAL STEP</span><h1>Checkout<span>.</span></h1><p>Almost yours. Let&apos;s get your fragrance on its way.</p></div>
     {lines.length === 0 ? <div className="checkout-empty"><ShoppingBag size={42} strokeWidth={1} /><h2>Your bag is empty.</h2><p>There&apos;s a fragrance waiting to find you.</p><Link href="/shop" className="button button-dark">EXPLORE THE COLLECTION <ArrowRight size={17} /></Link></div> : <div className="checkout-layout section-container"><form id="checkout-form" onSubmit={handleSubmit} className="checkout-form"><section><div className="form-section-heading"><span>01</span><h2>Contact information</h2></div><div className="form-grid"><label className="field full">Email address<input name="email" type="email" placeholder="you@example.com" required autoComplete="email" /></label><label className="field full">Phone number <span>(optional)</span><input name="phone" type="tel" placeholder="For delivery updates" autoComplete="tel" /></label></div></section><section><div className="form-section-heading"><span>02</span><h2>Shipping address</h2></div><div className="form-grid"><label className="field">First name<input name="firstName" placeholder="First name" required autoComplete="given-name" /></label><label className="field">Last name<input name="lastName" placeholder="Last name" required autoComplete="family-name" /></label><label className="field full">Street address<input name="address" placeholder="Street address" required autoComplete="street-address" /></label><label className="field full">Apartment, suite, etc. <span>(optional)</span><input name="apartment" placeholder="Apartment, suite, etc." /></label><label className="field">City<input name="city" placeholder="City" required autoComplete="address-level2" /></label><label className="field">State / Province<input name="state" placeholder="State or province" required autoComplete="address-level1" /></label><label className="field">ZIP / Postal code<input name="postalCode" placeholder="Postal code" required autoComplete="postal-code" /></label><label className="field">Country<input name="country" placeholder="Country" required autoComplete="country-name" /></label></div></section><section><div className="form-section-heading"><span>03</span><h2>Payment method</h2></div>
       <button type="button" className={`payment-option ${paymentMethod === "cod" ? "selected" : ""}`} onClick={() => setPaymentMethod("cod")}><span className="payment-radio"><span /></span><div><strong>Cash on delivery</strong><p>Pay when your order arrives. We&apos;ll email you the details.</p></div>{paymentMethod === "cod" && <Check size={18} />}</button>
-      <button type="button" className={`payment-option ${paymentMethod === "jazzcash" ? "selected" : ""}`} onClick={() => setPaymentMethod("jazzcash")}><span className="payment-radio"><span /></span><div><strong>JazzCash</strong><p>Pay now to our JazzCash number, then submit your payment details below.</p></div>{paymentMethod === "jazzcash" && <Check size={18} />}</button>
-      {paymentMethod === "jazzcash" && (
+      <button type="button" className={`payment-option ${paymentMethod === "meezan" ? "selected" : ""}`} onClick={() => setPaymentMethod("meezan")}><span className="payment-radio"><span /></span><div><strong>Meezan Bank</strong><p>Transfer to our Meezan Bank account, then submit your payment details below.</p></div>{paymentMethod === "meezan" && <Check size={18} />}</button>
+      <button type="button" className={`payment-option ${paymentMethod === "jazzcash" ? "selected" : ""}`} onClick={() => setPaymentMethod("jazzcash")}><span className="payment-radio"><span /></span><div><strong>JazzCash / Easypaisa</strong><p>Send to our JazzCash or Easypaisa number, then submit your payment details below.</p></div>{paymentMethod === "jazzcash" && <Check size={18} />}</button>
+      {(paymentMethod === "meezan" || paymentMethod === "jazzcash") && (
         <div className="jazzcash-box">
-          <div className="jazzcash-head"><h3>Pay with JazzCash</h3><span>{formatPrice(subtotal + shipping)}</span></div>
-          <div className="jazzcash-grid">
-            <div className="jazzcash-qrwrap"><Image src="/images/jazzcash-qr.png" alt="JazzCash QR code for 3MEEM payments" width={150} height={150} /><p>SCAN THE QR CODE</p></div>
-            <div className="jazzcash-info">
-              <p>Send <strong>{formatPrice(subtotal + shipping)}</strong> to our JazzCash number:</p>
-              <p className="jazzcash-number">{JAZZCASH_NUMBER}</p>
-              <p>After sending the payment, fill in the details below and place your order — we&apos;ll confirm everything on WhatsApp.</p>
+          <div className="jazzcash-head"><h3>{paymentMethod === "meezan" ? "Pay with Meezan Bank" : "Pay with JazzCash / Easypaisa"}</h3><span>{formatPrice(subtotal + shipping)}</span></div>
+          {paymentMethod === "meezan" ? (
+            <div className="pay-details">
+              <p>Transfer <strong>{formatPrice(subtotal + shipping)}</strong> to our Meezan Bank account:</p>
+              <dl>
+                <div><dt>Bank</dt><dd>{MEEZAN_BANK.name}</dd></div>
+                <div><dt>Account title</dt><dd>{MEEZAN_BANK.accountTitle}</dd></div>
+                <div><dt>Account number</dt><dd>{MEEZAN_BANK.accountNumber}<button type="button" className="copy-btn" onClick={() => copyText("meezan-acct", MEEZAN_BANK.accountNumber)}>{copied === "meezan-acct" ? "Copied" : "Copy"}</button></dd></div>
+                <div><dt>IBAN</dt><dd>{MEEZAN_BANK.iban}<button type="button" className="copy-btn" onClick={() => copyText("meezan-iban", MEEZAN_BANK.iban)}>{copied === "meezan-iban" ? "Copied" : "Copy"}</button></dd></div>
+              </dl>
             </div>
-          </div>
+          ) : (
+            <div className="pay-details">
+              <p>Send <strong>{formatPrice(subtotal + shipping)}</strong> via JazzCash or Easypaisa to:</p>
+              <dl>
+                <div><dt>Account title</dt><dd>{JAZZCASH_ACCOUNT_TITLE}</dd></div>
+                <div><dt>JazzCash / Easypaisa number</dt><dd>{JAZZCASH_NUMBER}<button type="button" className="copy-btn" onClick={() => copyText("jc-number", JAZZCASH_NUMBER)}>{copied === "jc-number" ? "Copied" : "Copy"}</button></dd></div>
+              </dl>
+            </div>
+          )}
+          <p className="pay-after">After sending the payment, fill in the details below and place your order — we&apos;ll confirm everything on WhatsApp.</p>
           <div className="form-grid jazzcash-form">
             <label className="field">Transaction ID<input name="transactionId" placeholder="e.g. 1234567890" required /></label>
             <label className="field">Payment sent time<input name="sentAt" type="datetime-local" required /></label>
-            <label className="field">Account name <span>(your JazzCash account name)</span><input name="payerName" placeholder="Full account name" required /></label>
-            <label className="field">Account number <span>(your JazzCash number)</span><input name="payerNumber" type="tel" placeholder="03XX-XXXXXXX" required /></label>
+            <label className="field">Account name <span>(your account name)</span><input name="payerName" placeholder="Full account name" required /></label>
+            <label className="field">Account number <span>(your account / mobile number)</span><input name="payerNumber" type="tel" placeholder="03XX-XXXXXXX" required /></label>
             <label className="field full">Payment screenshot<input name="paymentScreenshot" type="file" accept="image/*" required onChange={(e) => { const f = e.target.files?.[0]; if (screenshotPreview) URL.revokeObjectURL(screenshotPreview); if (f) { setScreenshotName(f.name); setScreenshotPreview(URL.createObjectURL(f)); } else { setScreenshotName(""); setScreenshotPreview(null); } }} /></label>
             {screenshotPreview && (
               <div className="screenshot-preview">

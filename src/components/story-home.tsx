@@ -14,7 +14,8 @@
 import Lenis from "lenis";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { getProduct } from "@/lib/products";
+import { SOCIAL_LINKS, getProduct } from "@/lib/products";
+import { SocialMark } from "./social-icons";
 
 /* ------------------------------------------------------------------ */
 /* Assets (Higgsfield proxy, Access-Control-Allow-Origin: *)          */
@@ -345,6 +346,8 @@ function buildStates(m: Metrics): States {
   centre.markSub = [...rep<Pt>(pt(cx, subY - 18, 400, 0, 0), 7), pt(cx, subY, 400, 0, 1)];
   const ctaY = finalBodyTop + finalW * BODY_ASPECT + (d ? 38 : 42);
   centre.cta = [...rep<Pt>(pt(cx, ctaY + 16, 400, 0, 0), 7), pt(cx, ctaY, 400, 0, 1)];
+  const socY = ctaY + (d ? 86 : 80);
+  centre.socials = [...rep<Pt>(pt(cx, socY - 18, 400, 0, 0), 7), pt(cx, socY, 400, 0, 1)];
 
   /* --- headline / dunes / flowers ---------------------------------- */
   const hx = d ? 420 : 12; // wordmark centered: (1440-600)/2 desk, (390-366)/2 portrait
@@ -569,6 +572,7 @@ export function StoryHome() {
       set("mark", "font-size", `${m.markFsF * m.u}px`);
       set("markSub", "font-size", `${Math.max(11, m.subFsF * m.u)}px`);
       set("cta", "font-size", `${Math.max(11, m.ctaFsF * m.u)}px`);
+      set("socials", "font-size", `${Math.max(11, (m.desk ? 13 : 12) * m.u)}px`);
       INGREDIENTS.forEach(({ id }) => set(`lab_${id}`, "font-size", `${m.labelFsPx}px`));
 
       // sprite base boxes: 400*u wide, height from aspect-ratio CSS
@@ -649,6 +653,10 @@ export function StoryHome() {
       const ctaV = placeCentre("cta", 400);
       if (ctaV && els.current.cta) {
         els.current.cta.style.pointerEvents = ctaV.o > 0.55 ? "auto" : "none";
+      }
+      const socV = placeCentre("socials", 400);
+      if (socV && els.current.socials) {
+        els.current.socials.style.pointerEvents = socV.o > 0.55 ? "auto" : "none";
       }
 
       // scroll hint (fades out over the first step)
@@ -979,6 +987,17 @@ export function StoryHome() {
         >
           3 Meem Mishkat{product ? ` - ${product.price} pkr` : ""}
         </Link>
+
+        <div data-story="socials" className="story-socials">
+          <span className="story-socials-caption">FOLLOW 3MEEM</span>
+          <div className="story-socials-row">
+            {SOCIAL_LINKS.map((s) => (
+              <a key={s.network} href={s.href} target="_blank" rel="noreferrer" aria-label={`3MEEM on ${s.label}`}>
+                <SocialMark network={s.network} />
+              </a>
+            ))}
+          </div>
+        </div>
 
         <div data-story="hint" className="story-hint" aria-hidden="true">
           <span>SCROLL TO DISCOVER</span>

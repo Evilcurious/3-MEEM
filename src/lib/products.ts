@@ -39,11 +39,29 @@ export function formatPrice(amount: number) {
 }
 
 /* Orders are confirmed on WhatsApp. wa.me needs the international
-   format without the leading 0: 03245967221 -> 923245967221. */
-export const WHATSAPP_NUMBER = "923245967221";
+   format without the leading 0: 03055155901 -> 923055155901. */
+export const WHATSAPP_NUMBER = "923055155901";
+export const STORE_PHONE = "03055155901";
+export const STORE_PHONE_DISPLAY = "0305 5155901";
 
-/* JazzCash account customers pay into (displayed in local format). */
-export const JAZZCASH_NUMBER = "03245967221";
+/* JazzCash / Easypaisa account customers pay into (local format). */
+export const JAZZCASH_NUMBER = "03055155901";
+export const JAZZCASH_ACCOUNT_TITLE = "Abdul Salam";
+
+/* Meezan Bank account customers transfer into. */
+export const MEEZAN_BANK = {
+  name: "Meezan Bank",
+  accountTitle: "ABDUL SALAM",
+  accountNumber: "02460105651084",
+  iban: "PK57MEZN0002460105651084",
+};
+
+/* Social profiles (footer + homepage final screen). */
+export const SOCIAL_LINKS: { label: string; network: "youtube" | "facebook" | "tiktok"; href: string }[] = [
+  { label: "YouTube", network: "youtube", href: "https://youtube.com/@abdulsalam3meem?si=q1qBp8LtjDjbzCKh" },
+  { label: "Facebook", network: "facebook", href: "https://www.facebook.com/share/1ATX8ETzyz/?mibextid=wwXIfr" },
+  { label: "TikTok", network: "tiktok", href: "https://www.tiktok.com/@abdulsalam3meem?_r=1&_t=ZS-9CbTeEog1xt" },
+];
 
 export function whatsappLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

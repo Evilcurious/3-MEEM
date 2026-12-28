@@ -3,10 +3,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Camera, Menu, Minus, Plus, ShoppingBag, X } from "lucide-react";
+import { ArrowRight, Menu, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useCart } from "./cart-provider";
-import { FREE_SHIPPING_THRESHOLD, formatPrice, getProduct } from "@/lib/products";
+import { FREE_SHIPPING_THRESHOLD, SOCIAL_LINKS, STORE_PHONE_DISPLAY, WHATSAPP_NUMBER, formatPrice, getProduct } from "@/lib/products";
+import { SocialMark } from "./social-icons";
 
 export function Brand({ light = false }: { light?: boolean }) {
   return <Link href="/" aria-label="3MEEM home" className={`brand ${light ? "brand-light" : ""}`}>
@@ -42,7 +43,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     </header>
     {children}
     <footer className="site-footer">
-      <div className="footer-top"><div className="footer-intro"><Brand light /><p>Fragrance is more than what you wear.<br />It&apos;s what you leave behind.</p></div><div className="footer-links"><div><h4>EXPLORE</h4><Link href="/shop" className="brand-nav-link">Shop Mishkat</Link><Link href="/about" className="brand-nav-link">About us</Link><Link href="/reviews" className="brand-nav-link">Reviews</Link></div><div><h4>SUPPORT</h4><a href="mailto:hello@3meem.com">Contact us</a><Link href="/checkout">Checkout</Link><span>Shipping &amp; returns</span></div><div><h4>FOLLOW ALONG</h4><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><Camera size={18} /> Instagram</a><p>Moments, memories, and everything in between.</p></div></div></div>
+      <div className="footer-top"><div className="footer-intro"><Brand light /><p>Fragrance is more than what you wear.<br />It&apos;s what you leave behind.</p></div><div className="footer-links"><div><h4>EXPLORE</h4><Link href="/shop" className="brand-nav-link">Shop Mishkat</Link><Link href="/about" className="brand-nav-link">About us</Link><Link href="/reviews" className="brand-nav-link">Reviews</Link></div><div><h4>SUPPORT</h4><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer">WhatsApp · {STORE_PHONE_DISPLAY}</a><a href="mailto:hello@3meem.com">Contact us</a><Link href="/checkout">Checkout</Link><span>Shipping &amp; returns</span></div><div><h4>FOLLOW ALONG</h4>{SOCIAL_LINKS.map((s) => <a key={s.network} href={s.href} target="_blank" rel="noreferrer" aria-label={`3MEEM on ${s.label}`}><SocialMark network={s.network} className="social-icon" /> {s.label}</a>)}<p>Follow @abdulsalam3meem — moments, memories, and everything in between.</p></div></div></div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} 3MEEM. ALL RIGHTS RESERVED.</span><span>CRAFTED TO BE REMEMBERED ✦</span></div>
     </footer>
     {isOpen && <div className="drawer-layer"><button className="drawer-backdrop" onClick={() => setIsOpen(false)} aria-label="Close shopping bag" /><aside className="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping bag"><div className="drawer-header"><div><span className="eyebrow">YOUR SELECTION</span><h2>Shopping Bag <span>({count})</span></h2></div><button className="icon-button" onClick={() => setIsOpen(false)} aria-label="Close shopping bag"><X size={22} strokeWidth={1.5} /></button></div>
