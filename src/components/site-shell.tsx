@@ -35,11 +35,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <header className="site-header">
       <div className="header-inner">
         <button className="icon-button mobile-menu-button" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu"><Menu size={23} strokeWidth={1.5} /></button>
-        <nav className="header-nav" aria-label="Main navigation"><Link href="/shop">SHOP</Link><Link href="/reviews">REVIEWS</Link><Link href="/about">ABOUT US</Link></nav>
+        <nav className="header-nav" aria-label="Main navigation"><Link href="/">HOME</Link><Link href="/shop">SHOP</Link><Link href="/reviews">REVIEWS</Link><Link href="/about">ABOUT US</Link></nav>
         <Brand />
         <div className="header-actions"><span className="header-ritual">THE ART OF BEING REMEMBERED</span><button className="cart-trigger" onClick={() => setIsOpen(true)} aria-label={`Open shopping bag, ${count} items`}><ShoppingBag size={21} strokeWidth={1.5} /><span className="cart-count">{count}</span></button></div>
       </div>
-      {mobileOpen && <nav className="mobile-nav" aria-label="Mobile navigation"><Link href="/shop">Shop</Link><Link href="/reviews">Reviews</Link><Link href="/about">About us</Link></nav>}
+      {mobileOpen && <nav className="mobile-nav" aria-label="Mobile navigation"><Link href="/">Home</Link><Link href="/shop">Shop</Link><Link href="/reviews">Reviews</Link><Link href="/about">About us</Link></nav>}
     </header>
     {children}
     <footer className="site-footer">

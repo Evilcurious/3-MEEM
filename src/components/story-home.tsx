@@ -1020,6 +1020,7 @@ export function StoryHome() {
           <img src="/images/wordmark-gold.png" alt="" draggable={false} className="story-brand-word" />
         </button>
         <div className="story-nav-links">
+          <Link href="/" onClick={(e) => { e.preventDefault(); jumpRef.current(0); }}>HOME</Link>
           <Link href="/shop">SHOP</Link>
           <Link href="/reviews">REVIEWS</Link>
           <Link href="/about">ABOUT US</Link>
