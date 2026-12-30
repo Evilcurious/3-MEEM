@@ -247,3 +247,22 @@ html:has(.story-root)::-webkit-scrollbar{display:none}
   .story-nav-links a{padding:.5em .65em}
   .announcement{font-size:7.5px;letter-spacing:.06em;padding:0 8px}
 }
+
+/* Shop auto-sliding showcase (3 product photos, autoplay + dots/arrows) */
+.showcase{margin-bottom:46px}
+.showcase-frame{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:#171008}
+@media(max-width:640px){.showcase-frame{aspect-ratio:4/5}}
+.showcase-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.showcase-slide.active{opacity:1;pointer-events:auto}
+.showcase-caption{position:absolute;left:18px;bottom:20px;z-index:6;color:#fff8ec;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+.showcase-caption small{display:block;margin-top:4px;font-size:10px;font-weight:400;letter-spacing:.08em;text-transform:none;opacity:.88}
+.showcase-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:7;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.5);background:rgba(20,12,4,.35);color:#fff3d9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:background .3s ease,color .3s ease}
+.showcase-btn:hover{background:rgba(184,134,11,.85);color:#1d1509}
+.showcase-btn.prev{left:14px}
+.showcase-btn.next{right:14px}
+.showcase-btn:focus-visible,.showcase-dots button:focus-visible{outline:1px solid #ffdf7e;outline-offset:2px}
+.showcase-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:7;display:flex;gap:8px}
+.showcase-dots button{width:9px;height:9px;border-radius:999px;border:1px solid rgba(255,255,255,.75);background:transparent;padding:0;cursor:pointer;transition:width .35s ease,background .35s ease}
+.showcase-dots button.active{width:26px;background:#e9b949;border-color:#e9b949}
+.showcase-frame::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:38%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.28) 50%,transparent);transform:translateX(-210%) skewX(-18deg);animation:btn-shine 6.5s ease-in-out infinite;pointer-events:none;z-index:5}
+@media(prefers-reduced-motion:reduce){.showcase-frame::after{animation:none}}
