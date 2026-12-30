@@ -327,9 +327,13 @@ function buildStates(m: Metrics): States {
   const finalBodyTop = finalSprayTop + finalSprayH - 4;
   const bigSprayH = m.bigW * CAP_ASPECT;
   const sprayHiddenTop = m.ABOVE - bigSprayH - 30;
+  // Body fully below the frame at states 0-4, lowered by one cap-height so
+  // the pump riding on its neck is also fully below (was: pump top sat
+  // bigSprayH-44 above the frame bottom, peeking in on the hero screen).
+  const bottleHiddenTop = m.BELOW + 40 + bigSprayH;
 
   const bottleBody: TopPt[] = [
-    ...rep<TopPt>({ t: m.BELOW + 40, w: m.bigW, o: 1 }, 5),
+    ...rep<TopPt>({ t: bottleHiddenTop, w: m.bigW, o: 1 }, 5),
     { t: bigBodyTop, w: m.bigW, o: 1 },
     { t: bigBodyTop, w: m.bigW, o: 1 },
     { t: finalBodyTop, w: finalW, o: 1 },
@@ -342,7 +346,7 @@ function buildStates(m: Metrics): States {
   // Gold spray pump on the neck: rides up with the bottle, visible at the
   // catch (state 5), then the black cap drops over it (states 6-7).
   const bottlePump: TopPt[] = [
-    ...rep<TopPt>({ t: m.BELOW + 40 - bigSprayH + 4, w: m.bigW, o: 1 }, 5),
+    ...rep<TopPt>({ t: bottleHiddenTop - bigSprayH + 4, w: m.bigW, o: 1 }, 5),
     { t: bigBodyTop - bigSprayH + 4, w: m.bigW, o: 1 },
     { t: bigBodyTop - bigSprayH + 4, w: m.bigW, o: 1 },
     { t: finalBodyTop - finalSprayH + 4, w: finalW, o: 1 },
