@@ -25,6 +25,7 @@ export const products: Product[] = [
       "/images/showcase-spray.jpg",
       "/images/showcase-hand.jpg",
       "/images/showcase-oud.jpg",
+      "/images/showcase-pump.jpg",
     ],
     category: "Floral Amber",
     badge: "BESTSELLER",

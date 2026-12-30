@@ -198,6 +198,7 @@ interface States {
   centre: Record<string, Pt[]>;
   bottleBody: TopPt[];
   bottleSpray: TopPt[];
+  bottlePump: TopPt[];
   funnelTop: number[];
   headline: { tx: number; ty: number; o: number }[];
   dunesTopPx: number[];
@@ -338,6 +339,14 @@ function buildStates(m: Metrics): States {
     { t: bigBodyTop - bigSprayH + 4, w: m.bigW, o: 1 },
     { t: finalBodyTop - finalSprayH + 4, w: finalW, o: 1 },
   ];
+  // Gold spray pump on the neck: rides up with the bottle, visible at the
+  // catch (state 5), then the black cap drops over it (states 6-7).
+  const bottlePump: TopPt[] = [
+    ...rep<TopPt>({ t: m.BELOW + 40 - bigSprayH + 4, w: m.bigW, o: 1 }, 5),
+    { t: bigBodyTop - bigSprayH + 4, w: m.bigW, o: 1 },
+    { t: bigBodyTop - bigSprayH + 4, w: m.bigW, o: 1 },
+    { t: finalBodyTop - finalSprayH + 4, w: finalW, o: 1 },
+  ];
 
   /* --- wordmark + subline + CTA ------------------------------------ */
   const markY = m.markY;
@@ -368,6 +377,7 @@ function buildStates(m: Metrics): States {
     centre,
     bottleBody,
     bottleSpray,
+    bottlePump,
     funnelTop,
     headline,
     dunesTopPx,
@@ -600,6 +610,11 @@ export function StoryHome() {
         sprayEl.style.width = `${m.bigW * m.u}px`;
         sprayEl.style.height = `${m.bigW * CAP_ASPECT * m.u}px`;
       }
+      const pumpEl = els.current.bottlePump;
+      if (pumpEl) {
+        pumpEl.style.width = `${m.bigW * m.u}px`;
+        pumpEl.style.height = `${m.bigW * CAP_ASPECT * m.u}px`;
+      }
       // dunes canvas
       const dunesEl = canvasEls.current.dunes;
       if (dunesEl) {
@@ -717,6 +732,7 @@ export function StoryHome() {
         el.style.opacity = `${v.o}`;
       };
       placeTop("bottleBody", st.bottleBody, BODY_ASPECT);
+      placeTop("bottlePump", st.bottlePump, CAP_ASPECT);
       placeTop("bottleSpray", st.bottleSpray, CAP_ASPECT);
     }
 
@@ -975,6 +991,7 @@ export function StoryHome() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img data-story="bottleBody" src="/images/mishkat-body.png" alt="Mishkat by 3MEEM — red perfume bottle with black and gold cap on a marble pedestal" draggable={false} className="story-bottle story-bottle-body" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img data-story="bottlePump" src="/images/mishkat-pump.png" alt="" draggable={false} className="story-bottle story-bottle-spray" />
         <img data-story="bottleSpray" src="/images/mishkat-cap.png" alt="" draggable={false} className="story-bottle story-bottle-spray" />
 
         <canvas data-story="fl_l" className="story-flower" />
