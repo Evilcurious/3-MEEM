@@ -254,3 +254,10 @@ html:has(.story-root)::-webkit-scrollbar{display:none}
 .card-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;z-index:3;display:flex;gap:6px;pointer-events:none}
 .card-dots span{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(29,21,9,.25);transition:width .35s ease,background .35s ease}
 .card-dots span.active{width:20px;background:#e9b949;border-color:#e9b949}
+
+/* Product card manual photo arrows (glass circles on the image sides) */
+.card-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.55);background:rgba(20,12,4,.32);color:#fff3d9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:background .3s ease,color .3s ease}
+.card-arrow.prev{left:10px}
+.card-arrow.next{right:10px}
+.card-arrow:hover{background:rgba(184,134,11,.88);color:#1d1509}
+.card-arrow:focus-visible{outline:1px solid #ffdf7e;outline-offset:2px}

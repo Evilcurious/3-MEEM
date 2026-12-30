@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useCart } from "./cart-provider";
 import { formatPrice, type Product } from "@/lib/products";
@@ -19,10 +19,10 @@ export function ProductCard({ product, index }: { product: Product; index?: numb
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(
       () => setActive((i) => (i + 1) % images.length),
-      3800,
+      2200,
     );
     return () => window.clearInterval(id);
-  }, [paused, images.length]);
+  }, [paused, images.length, active]);
 
   return <article className="product-card">
     <div
@@ -46,6 +46,26 @@ export function ProductCard({ product, index }: { product: Product; index?: numb
       </Link>
       {product.badge && <span className="product-badge">{product.badge}</span>}
       <button className="quick-add" onClick={() => addItem(product)} aria-label={`Add ${product.name} to bag`}><Plus size={19} strokeWidth={1.5} /></button>
+      {images.length > 1 && (
+        <>
+          <button
+            type="button"
+            className="card-arrow prev"
+            onClick={() => setActive((i) => (i - 1 + images.length) % images.length)}
+            aria-label="Previous photo"
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <button
+            type="button"
+            className="card-arrow next"
+            onClick={() => setActive((i) => (i + 1) % images.length)}
+            aria-label="Next photo"
+          >
+            <ChevronRight size={18} />
+          </button>
+        </>
+      )}
       {images.length > 1 && (
         <span className="card-dots" aria-hidden="true">
           {images.map((src, i) => <span key={src} className={i === active ? "active" : ""} />)}
