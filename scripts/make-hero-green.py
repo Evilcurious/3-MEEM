@@ -1,0 +1,41 @@
+"""Hero artwork per the supplied photo design: dark-green serif 3MEEM with
+the gold bottle outline above and the gold flourish+drop below — but with
+the MISHKAT band (text + side lines) removed entirely.
+Source: public/images/hero-lockup.png (bottle+letters y0-271, flourish y336+).
+Output: public/images/hero-green.png (transparent)."""
+from pathlib import Path
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+lock = Image.open(ROOT / "public/images/hero-lockup.png").convert("RGBA")
+
+# Bottle + 3MEEM letters (top of the lockup), trimmed to content width.
+top = lock.crop((6, 0, 769, 272))
+# Flourish + drop (below the Mishkat band): keep only the main swash+drop
+# piece; the y336-341 fragments are the feet of the removed Mishkat letters.
+from scipy import ndimage
+fl = lock.crop((6, 360, 769, 433)).copy()
+fa = np.array(fl)[:, :, 3] > 10
+lab, n = ndimage.label(fa)
+if n > 1:
+    sizes = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+    keep = lab == (int(np.argmax(sizes)) + 1)
+    arr = np.array(fl)
+    arr[:, :, 3] = np.where(keep, arr[:, :, 3], 0)
+    fl = Image.fromarray(arr, "RGBA")
+fa = np.array(fl)[:, :, 3] > 10
+ys, xs = np.where(fa)
+pad = 4
+fl = fl.crop((max(0, int(xs.min()) - pad), max(0, int(ys.min()) - pad),
+              int(xs.max()) + pad + 1, int(ys.max()) + pad + 1))
+
+gap = 28  # breathing room between letter feet and the flourish (Mishkat gone)
+W = top.size[0]
+H = 14 + top.size[1] + gap + fl.size[1] + 14
+canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+canvas.alpha_composite(top, (0, 14))
+canvas.alpha_composite(fl, ((W - fl.size[0]) // 2, 14 + top.size[1] + gap))
+out = ROOT / "public/images/hero-green.png"
+canvas.save(out)
+print(f"saved {out} size={canvas.size} aspect={canvas.size[0]/canvas.size[1]:.3f} flourish={fl.size}")

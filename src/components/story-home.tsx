@@ -946,7 +946,7 @@ export function StoryHome() {
         <div data-story="bgProd" className="story-bg story-bg-prod" />
 
         <h1 data-story="headline" className="story-headline">
-          <img className="hl-lockup" src="/images/hero-gold.png" alt="3MEEM" draggable={false} />
+          <img className="hl-lockup" src="/images/hero-green.png" alt="3MEEM" draggable={false} />
         </h1>
         <div data-story="essence" className="story-essence">ESSENCE</div>
         <div data-story="mark" className="story-mark" role="img" aria-label="3MEEM">
