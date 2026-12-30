@@ -5,6 +5,7 @@ export type Product = {
   price: number;
   size: string;
   image: string;
+  images?: string[];
   category: string;
   badge?: string;
   description: string;
@@ -19,6 +20,12 @@ export const products: Product[] = [
     price: 3000,
     size: "50 ml / 1.7 fl oz",
     image: "/images/mishkat-photo.jpg",
+    images: [
+      "/images/mishkat-photo.jpg",
+      "/images/showcase-spray.jpg",
+      "/images/showcase-hand.jpg",
+      "/images/showcase-oud.jpg",
+    ],
     category: "Floral Amber",
     badge: "BESTSELLER",
     description: "A luminous expression of warmth and wonder. Mishkat opens with a gentle spark of citrus, blooms into velvety florals, and settles into an unforgettable embrace of amber and musk. Made to feel like a memory worth keeping.",
