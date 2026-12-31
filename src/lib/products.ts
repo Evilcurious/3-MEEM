@@ -22,8 +22,6 @@ export const products: Product[] = [
     image: "/images/showcase-cover.jpg",
     images: [
       "/images/showcase-cover.jpg",
-      "/images/mishkat-photo.jpg",
-      "/images/showcase-real.jpg",
       "/images/showcase-hand.jpg",
       "/images/showcase-pump.jpg",
     ],
