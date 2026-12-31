@@ -264,16 +264,17 @@ html:has(.story-root)::-webkit-scrollbar{display:none}
 
 /* Product photos fit perfectly (user): frames match the cover photo shape
    (1087/1447) on laptop + mobile so nothing crops. The product-page main
-   image fills the full left column (equal width to the thumbnail row);
-   the dvh height-cap from the previous round made it too small (user). */
+   image is sized so image + thumbnails end level with the right column's
+   last perk line ('Beautifully packaged, ready to gift') — tuned offset
+   220px = header/breadcrumb (~90) + thumbs (~118) + slack (~12). */
 .product-image-wrap{aspect-ratio:1087/1447}
 .shop-grid .product-image-wrap{aspect-ratio:1087/1447}
-.detail-main-image{aspect-ratio:1087/1447;width:100%}
+.detail-main-image{aspect-ratio:1087/1447;width:min(100%,calc((100dvh - 220px)*.7512));margin-inline:auto}
 .detail-thumb{aspect-ratio:1087/1447;width:82px;height:auto}
 @media(max-width:800px){
   .shop-grid{grid-template-columns:minmax(230px,min(320px,88vw,34dvh))}
   .shop-grid .product-image-wrap{aspect-ratio:1087/1447}
 }
 @media(max-width:800px) and (orientation:portrait){
-  .detail-main-image{width:100%}
+  .detail-main-image{width:min(100%,calc((100dvh - 285px)*.7512));margin-inline:auto}
 }
