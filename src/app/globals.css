@@ -261,3 +261,19 @@ html:has(.story-root)::-webkit-scrollbar{display:none}
 .card-arrow.next{right:10px}
 .card-arrow:hover{background:rgba(184,134,11,.88);color:#1d1509}
 .card-arrow:focus-visible{outline:1px solid #ffdf7e;outline-offset:2px}
+
+/* Product photos fit perfectly (user): frames match the cover photo shape
+   (1087/1447) on laptop + mobile so nothing crops; the product-page main
+   image is height-capped to the viewport so the whole photo + thumbnails
+   show on screen without scrolling. */
+.product-image-wrap{aspect-ratio:1087/1447}
+.shop-grid .product-image-wrap{aspect-ratio:1087/1447}
+.detail-main-image{aspect-ratio:1087/1447;width:min(100%,calc((100dvh - 300px)*.7512));margin-inline:auto}
+.detail-thumb{aspect-ratio:1087/1447;width:82px;height:auto}
+@media(max-width:800px){
+  .shop-grid{grid-template-columns:minmax(230px,min(320px,88vw,34dvh))}
+  .shop-grid .product-image-wrap{aspect-ratio:1087/1447}
+}
+@media(max-width:800px) and (orientation:portrait){
+  .detail-main-image{width:min(100%,calc((100dvh - 285px)*.7512))}
+}
