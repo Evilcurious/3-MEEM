@@ -270,7 +270,8 @@ html:has(.story-root)::-webkit-scrollbar{display:none}
 .product-image-wrap{aspect-ratio:1087/1447}
 .shop-grid .product-image-wrap{aspect-ratio:1087/1447}
 .detail-main-image{aspect-ratio:1087/1447;width:min(100%,calc((100dvh - 220px)*.7512));margin-inline:auto}
-.detail-thumb{aspect-ratio:1087/1447;width:82px;height:auto}
+.detail-thumbs{width:min(100%,calc((100dvh - 220px)*.7512));margin:13px auto 0;justify-content:center}
+.detail-thumb{aspect-ratio:1087/1447;flex:1 1 0;min-width:0;width:auto;height:auto}
 @media(max-width:800px){
   .shop-grid{grid-template-columns:minmax(230px,min(320px,88vw,34dvh))}
   .shop-grid .product-image-wrap{aspect-ratio:1087/1447}
