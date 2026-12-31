@@ -179,7 +179,7 @@ html:has(.story-root)::-webkit-scrollbar{display:none}
 /* Gold 3MEEM wordmark artwork in brand spots (header/footer/nav/final wordmark) */
 .brand-wordmark-img{height:25px;width:auto;display:block}
 .story-brand-word{height:.78em;width:auto;display:block}
-.mark-word{display:block;width:3.9em;height:auto}
+.mark-word{display:block;width:2.9em;height:auto} /* final-screen hero artwork (taller: bottle+flourish) sized so ink clears subline */
 @media(max-width:600px){.brand-wordmark-img{height:21px}}
 
 /* Payment account details (Meezan Bank / JazzCash-Easypaisa) + copy buttons */

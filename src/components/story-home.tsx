@@ -971,7 +971,7 @@ export function StoryHome() {
         <div data-story="essence" className="story-essence">ESSENCE</div>
         <div data-story="mark" className="story-mark" role="img" aria-label="3MEEM">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="mark-word" src="/images/wordmark-gold.png" alt="" draggable={false} />
+          <img className="mark-word" src="/images/hero-green.png" alt="" draggable={false} />
         </div>
         <div data-story="markSub" className="story-mark-sub" lang="ar">
           MISHKAT&nbsp;&nbsp;·&nbsp;&nbsp;مشكاة&nbsp;&nbsp;·&nbsp;&nbsp;EAU DE PARFUM
